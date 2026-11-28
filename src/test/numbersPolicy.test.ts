@@ -25,6 +25,7 @@ import { STATIC_BLOG_POSTS } from "@/lib/blogData";
 type Post = {
   slug?: string;
   content?: string;
+  status?: string;
   keyFacts?: { fact: string; source: string; href?: string }[];
 };
 
@@ -50,7 +51,9 @@ const visibleText = (html: string) =>
     .replace(/\s+/g, " ");
 
 describe("numbers policy", () => {
-  const posts = (STATIC_BLOG_POSTS as Post[]).filter((p) => p.slug && p.content);
+  const posts = (STATIC_BLOG_POSTS as Post[]).filter(
+    (p) => p.slug && p.content && p.status !== "redirect",
+  );
 
   it("every post that states a figure shows where the figure came from", () => {
     const offenders: string[] = [];

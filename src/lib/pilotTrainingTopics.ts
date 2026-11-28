@@ -39,7 +39,7 @@ export const PILOT_TRAINING_TOPICS: Record<string, Topic> = {
   /* ─────────────────────────────── PPL ─────────────────────────────── */
   ppl: {
     h1: "PPL Training in India: Eligibility, Exams and What It Does Not Get You",
-    lastUpdated: "2026-11-02",
+    lastUpdated: "2026-11-28",
     question: "What does a Private Pilot Licence require in India?",
     answer:
       "A Private Pilot Licence lets you fly privately, not for hire or reward. To sit the DGCA theory papers for a PPL you need a computer number from the Central Examination Organization and a pass in Class 10 or equivalent — not 10+2 with Physics and Mathematics, which is the Commercial Pilot Licence rule. The pass mark is 70%.",
@@ -87,6 +87,29 @@ export const PILOT_TRAINING_TOPICS: Record<string, Topic> = {
           "Flight-time minimums and medical fitness for a PPL are set in Schedule II of the Aircraft Rules, 1937, and are administered through your Flying Training Organisation. We do not publish an hours figure here because we have not verified one against Schedule II's current text — the widely repeated numbers on training-school pages are not sourced, and a wrong figure here would cost you money.",
           "Ask your FTO for the current Schedule II requirement in writing, and confirm which class of medical you need before you begin, not after.",
         ],
+      },
+      {
+        h2: "How to prepare for the PPL written examination",
+        bullets: [
+          "Separate the two PPL theory areas: the Composite Paper and Aircraft & Engine / Instruments in general and specific.",
+          "Build one formula sheet for calculations and one rule sheet for aviation terminology and DGCA procedures.",
+          "Use dated DGCA study material and the current examination instructions; do not prepare from an old syllabus or from a coaching memo alone.",
+          "Review every wrong answer by identifying whether the error came from formula selection, terminology, or reading the question.",
+          "Do not schedule an attempt until you can perform the weak topic without prompts and can explain the method used.",
+        ],
+      },
+      {
+        h2: "Practice questions for PPL candidates",
+        table: {
+          head: ["Practice question", "What the answer should demonstrate"],
+          rows: [
+            ["Can a PPL holder fly for hire or reward?", "No. A PPL is for private flying, while commercial flying requires a CPL under the applicable rules."],
+            ["Which qualification is stated for PPL theory registration?", "A Class Ten or equivalent pass, plus a computer number, rather than 10+2 Physics and Mathematics."],
+            ["What minimum pass mark applies to a PPL theory paper?", "The 70% pass mark should be stated for the applicable theoretical paper; confirm the current manual before an attempt."],
+            ["How long can a passed PPL paper remain valid?", "Two and a half years, as stated in the DGCA CAR cited on this page. Check later amendments before planning."],
+          ],
+          caption: "These are study checks, not a DGCA question bank.",
+        },
       },
       {
         h2: "What do PPL course fees in India cover?",

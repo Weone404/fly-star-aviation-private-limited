@@ -19,6 +19,11 @@ export interface GlossaryTerm {
 
 export const GLOSSARY: GlossaryTerm[] = [
   {
+    term: "Aircraft Logbook",
+    definition:
+      "The controlled record used to document an aircraft's flight hours, maintenance status and operational history. Entries are made by the authorised person and must follow the aircraft, operator and current DGCA requirements. A logbook entry does not prove airworthiness by itself; it should be consistent with maintenance records and the applicable operation.",
+  },
+  {
     term: "Airline Transport Pilot Licence",
     abbr: "ATPL",
     definition:
@@ -71,6 +76,12 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "A DGCA-approved school where flight hours are logged. An FTO is a separate institution from a ground school: one provides aircraft, instructors and flying time, the other teaches theory for the written papers. Clearing one does nothing for the other.",
     href: "/blog/how-to-choose-a-flying-school-in-india",
+  },
+  {
+    term: "Flight Duty Time Limitations",
+    abbr: "FDTL",
+    definition:
+      "The DGCA rules that limit and manage a flight crew member's duty, flight duty period and rest. Duty period, flight duty period and flight time are separate measures. Current limits depend on the applicable operation and operator scheme, so use the controlling DGCA document rather than copying a table without its applicability.",
   },
   {
     term: "Ground Classes",

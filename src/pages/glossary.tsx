@@ -4,7 +4,7 @@ import { CitableAnswer } from "@/components/CitableAnswer";
 import { Link } from "react-router-dom";
 import { GLOSSARY } from "@/lib/glossary";
 
-const LAST_UPDATED = "2026-11-18";
+const LAST_UPDATED = "2026-11-28";
 
 /**
  * Glossary of Indian pilot-training terms.

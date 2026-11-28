@@ -1,5 +1,5 @@
 /** Shape of a post from src/lib/blogData.js or the /api/blogs endpoint. */
-export type BlogPublicationStatus = 'draft' | 'published' | 'updated' | 'archived'
+export type BlogPublicationStatus = 'draft' | 'published' | 'updated' | 'archived' | 'redirect'
 
 export interface BlogReference {
     title: string

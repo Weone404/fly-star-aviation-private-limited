@@ -68,6 +68,7 @@ describe("render gate", () => {
       { slug: "published", publishedAt: "2026-02-01" },
       { slug: "draft", status: "draft" },
       { slug: "archived", status: "archived" },
+      { slug: "redirect", status: "redirect" },
     ];
     expect(sitemapBlogs(posts, () => 400)).toEqual([
       { path: "/blog/updated", lastmod: "2026-03-04" },
@@ -174,25 +175,33 @@ describe("render gate", () => {
     }
   });
 
-  it("redirects the superseded pilot guide URLs to the single canonical page", () => {
+  it("redirects superseded pilot guide URLs to the single canonical page", () => {
     const config = JSON.parse(readFileSync(resolve(ROOT, "vercel.json"), "utf8"));
     const filesystemIndex = config.routes.findIndex((route) => route.handle === "filesystem");
     const redirects = new Map(
       config.routes
-        .filter((r: { src?: string; dest?: string; status?: number }) => r.status === 308)
-        .map((r: { src: string; dest: string }) => [r.src, r.dest]),
+        .filter((r: { src?: string; dest?: string; status?: number }) => r.status === 301)
+        .map((r: { src: string; dest: string; status: number }) => [r.src, r]),
     );
-    const destination = "/blogs/how-to-become-a-pilot-after-12th-in-india";
+    const destination = "https://www.flystar.co.in/become-a-pilot/become-pilot";
     const sources = ["/blog/how-to-become-a-pilot", "/blogs/25"];
 
     for (const source of sources) {
-      expect(redirects.get(source)).toBe(destination);
+      expect(redirects.get(source)).toMatchObject({ status: 301, dest: destination });
       const redirectIndex = config.routes.findIndex((route) => route.src === source);
       expect(redirectIndex, `${source} must redirect before filesystem handling`).toBeLessThan(filesystemIndex);
     }
-    expect(sitemapPaths()).toContain(destination);
+    expect(sitemapPaths()).toContain("/become-a-pilot/become-pilot");
     expect(sitemapPaths()).not.toContain("/blog/how-to-become-a-pilot");
     expect(sitemapPaths()).not.toContain("/blogs/25");
+    expect(sitemapPaths()).toContain("/blogs/how-to-become-a-pilot-after-12th-in-india");
+  });
+
+  it("does not advertise or feed a redirect-only pilot article", () => {
+    const feed = readFileSync(resolve(ROOT, "public/feed.xml"), "utf8");
+    const sitemap = readFileSync(resolve(ROOT, "public/sitemap.xml"), "utf8");
+    expect(sitemap).not.toContain(`${ORIGIN}/blog/how-to-become-a-pilot`);
+    expect(feed).not.toContain(`${ORIGIN}/blog/how-to-become-a-pilot`);
   });
 
   it("keeps every canonical inside routeMeta pointing at its own path", () => {

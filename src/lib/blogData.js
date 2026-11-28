@@ -1693,8 +1693,8 @@ export const STATIC_BLOG_POSTS = [
   {
     slug: 'dgca-pariksha-portal-guide',
     title: 'DGCA Pariksha Portal Guide: Registration, Login and Document Rules',
-    seoTitle: 'DGCA Pariksha Portal: Login, Registration & Documents',
-    metaDescription: "DGCA Pariksha guide: registration, login, photo/signature specs, document uploads, activation links and NEW vs OLD candidate rules, sourced to DGCA's FAQ.",
+    seoTitle: 'DGCA Pariksha/eGCA: Login, Registration & Documents',
+    metaDescription: 'Use DGCA Pariksha/eGCA for candidate login, registration and notices. Verify documents and exam instructions on the current official portal.',
     keyFacts: [
       { fact: 'The Pariksha portal requires a photograph of exactly 45mm height by 35mm width under 70kb, and a signature of 20mm height by 45mm width under 20kb, both in JPEG/JPG format only; supporting documents must be uploaded as PDF.', source: 'DGCA Pariksha Flight Crew FAQ', href: 'https://pariksha.dgca.gov.in/Form/PLT_FAQs' },
       { fact: 'A Pariksha registration activation link expires 24 hours after submission, with no extension; a candidate who misses it must register again from the start.', source: 'DGCA Pariksha Flight Crew FAQ', href: 'https://pariksha.dgca.gov.in/Form/PLT_FAQs' },
@@ -2473,7 +2473,7 @@ export const STATIC_BLOG_POSTS = [
     authorRole: 'DGCA CPL & ATPL ground instruction, Dwarka, New Delhi',
     createdAt: '2026-11-27',
     updatedAt: '2026-11-27',
-    status: 'archived',
+    status: 'redirect',
     featuredImage: '/blog/diagrams/how-to-become-a-pilot-career-path.svg',
     imageAlt: 'Five stages in a pilot training pathway: eligibility, medical assessment, theory study, flight training and career progression.',
     excerpt: 'A practical overview of the route from education and medical assessment to DGCA examinations, flight training and career planning, with current rules separated from provider-specific costs.',

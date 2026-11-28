@@ -330,6 +330,58 @@ describe("Vercel config", () => {
     }
   });
 
+  it("permanently redirects the newly audited aliases directly to canonical pages", () => {
+    const aliases: Record<string, string> = {
+      "/egca": "/blog/dgca-pariksha-portal-guide",
+      "/egca-login": "/blog/dgca-pariksha-portal-guide",
+      "/egca-dgca": "/blog/dgca-pariksha-portal-guide",
+      "/dgca-pariksha": "/blog/dgca-pariksha-portal-guide",
+      "/dgca-pariksha-portal": "/blog/dgca-pariksha-portal-guide",
+      "/dgca-pariksha-login": "/blog/dgca-pariksha-portal-guide",
+      "/pariksha-dgca-gov-in-login": "/blog/dgca-pariksha-portal-guide",
+      "/dgca-exam-date-2026": "/dgca/exam-calendar",
+      "/ppl-written-exam": "/pilot-training/ppl",
+      "/ppl-test": "/pilot-training/ppl",
+      "/private-pilot-exam": "/pilot-training/ppl",
+      "/pilot-exam": "/pilot-training/ppl",
+      "/dgca-medical-cell": "/dgca/medical",
+      "/asa-class-1-medical": "/dgca/medical",
+      "/easa-class-1-medical": "/dgca/medical",
+      "/class-2-medical-certificate": "/dgca/medical",
+      "/fdtl": "/glossary",
+      "/fdtl-full-form": "/glossary",
+    };
+    const routes = loadRoutes();
+    const filesystemIndex = routes.findIndex((route) => route?.handle === "filesystem");
+    const redirectSources = new Set(
+      routes
+        .filter((route) => route && route.status >= 300 && route.status < 400)
+        .map((route) => route.src),
+    );
+
+    for (const [source, destination] of Object.entries(aliases)) {
+      const sourceRules = routes.filter((route) => route?.src === source);
+      expect(sourceRules, `${source} must have one exact rule`).toHaveLength(1);
+      expect(sourceRules[0]).toMatchObject({
+        status: 301,
+        dest: `https://www.flystar.co.in${destination}`,
+      });
+      expect(routes.indexOf(sourceRules[0]), `${source} must run before filesystem`).toBeLessThan(
+        filesystemIndex,
+      );
+      expect(ALIAS_CANONICAL[source], `${source} alias map`).toBe(destination);
+      const destinationPath = new URL(`https://www.flystar.co.in${destination}`).pathname;
+      expect(
+        redirectSources.has(destinationPath),
+        `${source} must not create a redirect chain`,
+      ).toBe(false);
+    }
+
+    expect(redirectSources.has("/egca")).toBe(true);
+    expect(redirectSources.has("/ppl-written-exam")).toBe(true);
+    expect(redirectSources.has("/fdtl-full-form")).toBe(true);
+  });
+
   it("permanently redirects the legacy salary URL before host normalization", () => {
     const routes = loadRoutes();
     const redirectRules = loadRedirects();

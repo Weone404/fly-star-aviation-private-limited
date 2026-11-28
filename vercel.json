@@ -72,6 +72,96 @@
       "dest": "https://www.flystar.co.in/blog/dgca-exam-subjects-by-licence"
     },
     {
+      "src": "/egca",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/blog/dgca-pariksha-portal-guide"
+    },
+    {
+      "src": "/egca-login",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/blog/dgca-pariksha-portal-guide"
+    },
+    {
+      "src": "/egca-dgca",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/blog/dgca-pariksha-portal-guide"
+    },
+    {
+      "src": "/dgca-pariksha",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/blog/dgca-pariksha-portal-guide"
+    },
+    {
+      "src": "/dgca-pariksha-portal",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/blog/dgca-pariksha-portal-guide"
+    },
+    {
+      "src": "/dgca-pariksha-login",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/blog/dgca-pariksha-portal-guide"
+    },
+    {
+      "src": "/pariksha-dgca-gov-in-login",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/blog/dgca-pariksha-portal-guide"
+    },
+    {
+      "src": "/dgca-exam-date-2026",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/dgca/exam-calendar"
+    },
+    {
+      "src": "/ppl-written-exam",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/pilot-training/ppl"
+    },
+    {
+      "src": "/ppl-test",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/pilot-training/ppl"
+    },
+    {
+      "src": "/private-pilot-exam",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/pilot-training/ppl"
+    },
+    {
+      "src": "/pilot-exam",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/pilot-training/ppl"
+    },
+    {
+      "src": "/dgca-medical-cell",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/dgca/medical"
+    },
+    {
+      "src": "/asa-class-1-medical",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/dgca/medical"
+    },
+    {
+      "src": "/easa-class-1-medical",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/dgca/medical"
+    },
+    {
+      "src": "/class-2-medical-certificate",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/dgca/medical"
+    },
+    {
+      "src": "/fdtl",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/glossary"
+    },
+    {
+      "src": "/fdtl-full-form",
+      "status": 301,
+      "dest": "https://www.flystar.co.in/glossary"
+    },
+    {
       "src": "/pilot-salary-india",
       "status": 308,
       "dest": "/pilot-salary-in-india"
@@ -163,13 +253,13 @@
     },
     {
       "src": "/blog/how-to-become-a-pilot",
-      "status": 308,
-      "dest": "/blogs/how-to-become-a-pilot-after-12th-in-india"
+      "status": 301,
+      "dest": "https://www.flystar.co.in/become-a-pilot/become-pilot"
     },
     {
       "src": "/blogs/25",
-      "status": 308,
-      "dest": "/blogs/how-to-become-a-pilot-after-12th-in-india"
+      "status": 301,
+      "dest": "https://www.flystar.co.in/become-a-pilot/become-pilot"
     },
     {
       "src": "/backend-api/(.*)",

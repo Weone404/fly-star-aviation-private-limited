@@ -24,8 +24,14 @@ describe('article preparation', () => {
     ])
     expect(parts.bodyHtml).toContain('id="detail-2"')
   })
-  const withFaqs = (STATIC_BLOG_POSTS as { slug?: string; content?: string; faqs?: { q: string; a: string }[] }[])
-    .filter((p) => (p.faqs || []).length)
+  const withFaqs = (
+    STATIC_BLOG_POSTS as {
+      slug?: string;
+      content?: string;
+      status?: string;
+      faqs?: { q: string; a: string }[];
+    }[]
+  ).filter((p) => (p.faqs || []).length && p.status !== "redirect")
 
   it('extracts the FAQ section from every post that has one', () => {
     for (const p of withFaqs) {

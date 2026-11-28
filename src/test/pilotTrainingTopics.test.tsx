@@ -21,6 +21,10 @@ describe("PilotTrainingTopic", () => {
     expect(
       screen.getByRole("heading", { name: "What do PPL course fees in India cover?" }),
     ).toBeInTheDocument();
-    expect(document.querySelector('time[datetime="2026-11-02"]')).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "How to prepare for the PPL written examination" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("These are study checks, not a DGCA question bank.")).toBeInTheDocument();
+    expect(document.querySelector('time[datetime="2026-11-28"]')).toBeInTheDocument();
   });
 });
