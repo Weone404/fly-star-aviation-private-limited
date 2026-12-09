@@ -1,10 +1,9 @@
 # Flying Star Aviator Private Limited
-> Commercial Pilot Licence (CPL) and ATPL ground-training institute in Dwarka, New Delhi, India. Operating since 2008, Flying Star Aviator provides DGCA theory preparation, examination guidance and pilot-training pathway counselling, and also provides B2B aviation services (aircraft management, MRO, CAMO, charter).
+> CPL and ATPL ground-training institute in Dwarka, New Delhi, providing DGCA theory preparation and examination guidance. Aircraft flying training is a separate stage; verify current requirements and provider status directly with DGCA.
 
 ## Pilot training & courses
 - [CPL Ground Classes](https://www.flystar.co.in/courses/cpl): DGCA Commercial Pilot Licence ground training — Air Navigation, Meteorology, Air Regulations, Technical General.
 - [ATPL Ground Training](https://www.flystar.co.in/courses/atpl): Airline Transport Pilot Licence ground classes for airline career advancement.
-- [Airline Preparation](https://www.flystar.co.in/courses/airline-preparation): Airline interview and assessment preparation.
 - [CPL Fees: Every Cost Component](https://www.flystar.co.in/courses/cpl/fees): What a CPL in India actually costs you, component by component - who sets each charge, which of them anyone publishes, and seven questions that make two flying-school quotes comparable. States plainly that DGCA publishes examination charges, not training prices, and carries no unsourced figure.
 - [ATPL Ground Classes Brochure](https://www.flystar.co.in/atpl/brochure): The ATPL course brochure as a page rather than a download - what the licence permits, how it differs from a CPL, and what a ground school does and does not provide.
 - [Pilot Training Overview](https://www.flystar.co.in/pilot-training): Training pathways in India, USA, Australia, New Zealand and South Africa.
@@ -23,11 +22,6 @@
 - [Pilot Training in South Africa](https://www.flystar.co.in/pilot-training/south-africa): SACAA-approved flight schools, the South African training pathway, and DGCA conversion.
 - [What a Commercial Pilot Licence Is](https://www.flystar.co.in/become-a-pilot/commercial-pilot-licence): What a CPL permits, the entry requirements under CAR Section 7 Series B Part I, and where it sits in a pilot's career.
 - [What an Airline Transport Pilot Licence Is](https://www.flystar.co.in/become-a-pilot/airline-transport-pilot-licence): What an ATPL permits and how it differs from a CPL.
-- [Cabin Crew Course](https://www.flystar.co.in/courses/cabin-crew): Cabin crew training and what the role requires. Not a pilot licence pathway.
-- [Airport Ground Staff Course](https://www.flystar.co.in/courses/ground-staff): Ground staff training covering passenger handling, baggage and customer service. Not a pilot licence pathway.
-- [Air India Pilot Interview Preparation](https://www.flystar.co.in/courses/Air-india-pilot-interview): Preparation for the Air India pilot selection process.
-- [IndiGo Pilot Interview Preparation](https://www.flystar.co.in/courses/Indigo-pilot-interview): Preparation for the IndiGo pilot selection process.
-
 ## DGCA guides
 - [DGCA Guides Index](https://www.flystar.co.in/dgca): Index of the DGCA guides on this site - examinations, medical, computer number and ground classes.
 - [DGCA Exam Dates 2026](https://www.flystar.co.in/dgca/exam-calendar): The full DGCA Programme of Examinations for 2026 - four Regular sessions, eight Online On-Demand sessions and twelve FIR/AFIR sessions, with exact dates, transcribed from the regulator's document and carrying DGCA's own tentative caveat.
@@ -54,16 +48,12 @@
 - [All articles](https://www.flystar.co.in/blogs): Every guide, grouped by topic - DGCA exams, licence eligibility, and choosing training.
 - [RSS feed](https://www.flystar.co.in/feed.xml): New guides as they are published.
 
-## Aviation services
-- [Aviation Services Overview](https://www.flystar.co.in/services): Index of the B2B aviation services Flying Star Aviator provides, separate from its pilot-training work.
-- [Aircraft Management](https://www.flystar.co.in/services/aircraft-management)
-- [MRO Services](https://www.flystar.co.in/services/mro)
-- [CAMO Services](https://www.flystar.co.in/services/camo)
-- [Charter Services](https://www.flystar.co.in/services/charter-services)
-- [Aircraft Sourcing & Sale](https://www.flystar.co.in/services/aircraft-sourcing-sale)
-- [Aviation Consultancy](https://www.flystar.co.in/services/aviation-consultancy)
-- [Livery Painting](https://www.flystar.co.in/services/livery-painting)
-- [Components & Spares](https://www.flystar.co.in/services/components-spares)
+## Independent aviation information guides
+- [Air India Pilot Interview Preparation Guide](https://www.flystar.co.in/courses/Air-india-pilot-interview): Candidate guide to checking the current vacancy, preparing from verified experience and avoiding unsupported selection claims. No airline affiliation is claimed.
+- [Airline Pilot Interview Preparation Guide](https://www.flystar.co.in/courses/airline-preparation): Separates employer recruitment from licensing requirements and explains how to evaluate preparation resources without selection guarantees.
+- [Cabin Crew Careers Candidate Guide](https://www.flystar.co.in/courses/cabin-crew): Guidance for checking employer vacancies and separating published role criteria from private training or placement claims.
+- [Airport Ground-Staff Careers Guide](https://www.flystar.co.in/courses/ground-staff): Helps candidates identify the exact ground-service role, check the employer notice and assess training claims.
+- [Aviation Consultancy Due-Diligence Guide](https://www.flystar.co.in/services/aviation-consultancy): Client checklist for defining consultancy scope, checking evidence and distinguishing advice from an official regulator decision. This is not a FlyStar service offer.
 
 ## Locations
 - [Where we operate](https://www.flystar.co.in/locations): Flying Star Aviator operates ONE training centre — Dwarka, New Delhi. It does not own flying schools; the flying phase of a licence is handled through partner flying training organisations.

@@ -53,7 +53,10 @@ const sitemapData = [
         headerColor: "bg-orange-600",
         links: [
             { label: "Commercial Pilot License", href: "/courses/cpl" },
-            { label: "Airline Preparation Course", href: "/courses/airline-preparation" },
+            { label: "Airline Pilot Interview Preparation Guide", href: "/courses/airline-preparation" },
+            { label: "Air India Pilot Interview Preparation Guide", href: "/courses/Air-india-pilot-interview" },
+            { label: "Cabin Crew Careers Candidate Guide", href: "/courses/cabin-crew" },
+            { label: "Airport Ground-Staff Careers Guide", href: "/courses/ground-staff" },
             { label: "ATPL", href: "/courses/atpl" },
         ],
     },
@@ -78,9 +81,6 @@ const sitemapData = [
         links: [
             { label: "Commercial Pilot License (CPL)", href: "/courses/cpl" },
             { label: "ATPL (Advanced)", href: "/courses/atpl" },
-            { label: "Airline Preparation", href: "/courses/airline-preparation" },
-            { label: "Cabin Crew", href: "/courses/cabin-crew" },
-            { label: "Ground Staff", href: "/courses/ground-staff" },
         ],
     },
     {
@@ -115,14 +115,7 @@ const sitemapData = [
         headerColor: "bg-red-700",
         links: [
             { label: "All Services", href: "/services" },
-            { label: "Charter Services", href: "/services/charter-services" },
-            { label: "Aircraft Management", href: "/services/aircraft-management" },
-            { label: "Aircraft Sourcing & Sale", href: "/services/aircraft-sourcing-sale" },
             { label: "Aviation Consultancy", href: "/services/aviation-consultancy" },
-            { label: "MRO", href: "/services/mro" },
-            { label: "Livery Painting", href: "/services/livery-painting" },
-            { label: "CAMO", href: "/services/camo" },
-            { label: "Components & Spares", href: "/services/components-spares" },
         ],
     },
     {

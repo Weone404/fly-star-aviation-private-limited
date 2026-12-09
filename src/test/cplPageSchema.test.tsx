@@ -4,11 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 
 import CplPage from "@/pages/Courses/Cpl";
 import CplFeesPage from "@/pages/Courses/CplFees";
-import AirlinePreparationPage from "@/pages/Courses/airline-preparation";
-import CabinCrewPage from "@/pages/Courses/cabin-crew";
-import GroundStaffPage from "@/pages/Courses/ground-staff";
-import IndiGoPilotInterviewPage from "@/pages/Courses/Indigo-pilot-interview";
-import AirIndiaPilotInterviewPage from "@/pages/Courses/Air-india-pilot-interview";
+import UnconfirmedOfferPage from "@/pages/UnconfirmedOfferPage";
 import { buildGraph, PAGE_FAQS } from "@/lib/schema";
 
 afterEach(() => {
@@ -41,18 +37,17 @@ describe("CPL course page", () => {
   });
 
   it.each([
-    ["/courses/airline-preparation", "Airline Preparation", AirlinePreparationPage],
-    ["/courses/cabin-crew", "Cabin Crew", CabinCrewPage],
-    ["/courses/ground-staff", "Ground Staff", GroundStaffPage],
-    ["/courses/Indigo-pilot-interview", "IndiGo Pilot Interview", IndiGoPilotInterviewPage],
-    ["/courses/Air-india-pilot-interview", "Air India Pilot Interview", AirIndiaPilotInterviewPage],
-  ])("matches the visible and structured breadcrumbs for %s", (path, label, Page) => {
+    ["/courses/airline-preparation", "Airline Pilot Interview Preparation: A Practical Guide"],
+    ["/courses/cabin-crew", "Cabin Crew Careers: Candidate Research and Preparation"],
+    ["/courses/ground-staff", "Airport Ground-Staff Careers: Role and Vacancy Guide"],
+    ["/courses/Air-india-pilot-interview", "Air India Pilot Interview Preparation: Candidate Guide"],
+  ])("matches the visible and structured breadcrumbs for %s", (path, label) => {
     vi.stubGlobal("IntersectionObserver", class {
       observe() {}
       unobserve() {}
       disconnect() {}
     });
-    render(<MemoryRouter initialEntries={[path]}><Page /></MemoryRouter>);
+    render(<MemoryRouter initialEntries={[path]}><UnconfirmedOfferPage offerName="Aviation guide" /></MemoryRouter>);
     const navigation = screen.getByRole("navigation", { name: "Breadcrumb" });
     expect(within(navigation).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     expect(within(navigation).getByText(label)).toBeInTheDocument();
@@ -61,7 +56,8 @@ describe("CPL course page", () => {
     const breadcrumb = nodes.find((node) => node["@type"] === "BreadcrumbList");
     expect(breadcrumb?.itemListElement).toEqual([
       expect.objectContaining({ name: "Home", item: "https://www.flystar.co.in/", position: 1 }),
-      expect.objectContaining({ name: label, item: `https://www.flystar.co.in${path}`, position: 2 }),
+      expect.objectContaining({ name: "Aviation information guides", item: "https://www.flystar.co.in/sitemap", position: 2 }),
+      expect.objectContaining({ name: label, item: `https://www.flystar.co.in${path}`, position: 3 }),
     ]);
   });
 
@@ -123,25 +119,15 @@ describe("Airline Preparation page", () => {
     });
 
     const { container } = render(
-      <MemoryRouter>
-        <AirlinePreparationPage />
+      <MemoryRouter initialEntries={["/courses/airline-preparation"]}>
+        <UnconfirmedOfferPage offerName="Airline interview preparation" />
       </MemoryRouter>,
     );
     const pageText = container.textContent ?? "";
-    const overview = screen.getByRole("heading", { name: "Quick Course Overview" }).closest("section");
-
-    if (!overview) throw new Error("Course overview section was not rendered");
-
-    expect(screen.getByRole("heading", { name: "Airline Preparation Course for Pilot Applicants", level: 1 }))
+    expect(screen.getByRole("heading", { name: "Airline Pilot Interview Preparation: A Practical Guide", level: 1 }))
       .toBeInTheDocument();
-    expect(pageText).toMatch(/does not guarantee selection, placement, or employment/i);
-    expect(pageText).toMatch(/Simulator training is not confirmed as part of this course/i);
-    expect(pageText).toMatch(/does not independently verify the current syllabus or delivery/i);
-    expect(pageText).not.toMatch(/delivered through theory, simulation, and practical sessions/i);
-    expect(pageText).not.toMatch(/guarantee that you enter|ensure your success|competitive advantage|state-of-the-art|designed in consultation with airline/i);
-    expect(within(overview).queryByText("Airline First Officer")).not.toBeInTheDocument();
-    for (const applyLink of screen.getAllByRole("link", { name: "Apply Now" })) {
-      expect(applyLink).toHaveAttribute("href", "/apply");
-    }
+    expect(pageText).toMatch(/does not imply an airline affiliation/i);
+    expect(pageText).not.toMatch(/guaranteed selection|guaranteed employment/i);
+    expect(pageText).not.toMatch(/we provide airline interview coaching/i);
   });
 });

@@ -54,20 +54,7 @@ const Australia = lazy(() => import("./pages/pilotTraining/australia"));
 
 const Cpl = lazy(() => import("./pages/Courses/Cpl"));
 const Atpl = lazy(() => import("./pages/Courses/Atpl"));
-const AirlinePreparationPage = lazy(() => import("./pages/Courses/airline-preparation"));
-const CabinCrewPage = lazy(() => import("./pages/Courses/cabin-crew"));
-const GroundStaffPage = lazy(() => import("./pages/Courses/ground-staff"));
-const Airindiapilotinterviewpage = lazy(() => import("./pages/Courses/Air-india-pilot-interview"));
-const IndigoPilotInterviewPage = lazy(() => import("./pages/Courses/Indigo-pilot-interview"));
-
-const Charterservices = lazy(() => import("./pages/services/charter-services"));
-const Aircraftmanagement = lazy(() => import("./pages/services/aircraft-management"));
-const Aircraftsourcing = lazy(() => import("./pages/services/aircraft-sourcing-sale"));
-const Aviationconsultancy = lazy(() => import("./pages/services/aviation-consultancy"));
-const Mro = lazy(() => import("./pages/services/mro"));
-const Liverypainting = lazy(() => import("./pages/services/livery-painting"));
-const Camo = lazy(() => import("./pages/services/camo"));
-const Componentsspares = lazy(() => import("./pages/services/components-spares"));
+const UnconfirmedOfferPage = lazy(() => import("./pages/UnconfirmedOfferPage"));
 
 const Airlinetransportpilotlicence = lazy(() => import("./pages/BecomeAPilot/airline-transport-pilot-licence"));
 const Commercialpilotlicence = lazy(() => import("./pages/BecomeAPilot/commercial-pilot-license"));
@@ -145,14 +132,14 @@ function AppInner() {
 
         {/* SERVICES */}
         <Route path="/services" element={<Services />} />
-        <Route path="/services/charter-services" element={<Charterservices />} />
-        <Route path="/services/aircraft-management" element={<Aircraftmanagement />} />
-        <Route path="/services/aircraft-sourcing-sale" element={<Aircraftsourcing />} />
-        <Route path="/services/aviation-consultancy" element={<Aviationconsultancy />} />
-        <Route path="/services/mro" element={<Mro />} />
-        <Route path="/services/livery-painting" element={<Liverypainting />} />
-        <Route path="/services/camo" element={<Camo />} />
-        <Route path="/services/components-spares" element={<Componentsspares />} />
+        <Route path="/services/charter-services" element={<UnconfirmedOfferPage offerName="Charter services" />} />
+        <Route path="/services/aircraft-management" element={<UnconfirmedOfferPage offerName="Aircraft management" />} />
+        <Route path="/services/aircraft-sourcing-sale" element={<UnconfirmedOfferPage offerName="Aircraft sourcing and sale" />} />
+        <Route path="/services/aviation-consultancy" element={<UnconfirmedOfferPage offerName="Aviation consultancy" />} />
+        <Route path="/services/mro" element={<UnconfirmedOfferPage offerName="Aircraft MRO services" />} />
+        <Route path="/services/livery-painting" element={<UnconfirmedOfferPage offerName="Aircraft livery painting" />} />
+        <Route path="/services/camo" element={<UnconfirmedOfferPage offerName="CAMO services" />} />
+        <Route path="/services/components-spares" element={<UnconfirmedOfferPage offerName="Aircraft components and spares" />} />
 
         {/* COURSES */}
         <Route path="/apply" element={<Apply />} />
@@ -165,11 +152,11 @@ function AppInner() {
         <Route path="/atpl/brochure" element={<AtplBrochure />} />
         <Route path="/courses/cpl" element={<Cpl />} />
         <Route path="/courses/atpl" element={<Atpl />} />
-        <Route path="/courses/cabin-crew" element={<CabinCrewPage />} />
-        <Route path="/courses/ground-staff" element={<GroundStaffPage />} />
-        <Route path="/courses/Air-india-pilot-interview" element={<Airindiapilotinterviewpage />} />
-        <Route path="/courses/Indigo-pilot-interview" element={<IndigoPilotInterviewPage />} />
-        <Route path="/courses/airline-preparation" element={<AirlinePreparationPage />} />
+        <Route path="/courses/cabin-crew" element={<UnconfirmedOfferPage offerName="Cabin crew course" />} />
+        <Route path="/courses/ground-staff" element={<UnconfirmedOfferPage offerName="Airport ground staff course" />} />
+        <Route path="/courses/Air-india-pilot-interview" element={<UnconfirmedOfferPage offerName="Air India pilot interview preparation" />} />
+        <Route path="/courses/Indigo-pilot-interview" element={<UnconfirmedOfferPage offerName="IndiGo pilot interview preparation" />} />
+        <Route path="/courses/airline-preparation" element={<UnconfirmedOfferPage offerName="Airline interview preparation" />} />
 
         {/* DGCA */}
         <Route path="/dgca" element={<DGCA />} />

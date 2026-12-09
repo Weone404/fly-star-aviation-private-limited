@@ -35,6 +35,17 @@ function routeMetaEntries() {
   return out;
 }
 
+export function noindexRouteEntries() {
+  const file = fs.readFileSync(path.join(ROOT, "src/lib/routeMeta.ts"), "utf8");
+  const block = file.match(/const routeMeta: Record<string, RouteMeta> = \{([\s\S]*?)\n\};/m);
+  if (!block) return new Set();
+  const entries = new Set();
+  for (const match of block[1].matchAll(/"([^"]+)":\s*\{([\s\S]*?)(?=\n\s{2}"[^"]+":\s*\{|\n\};)/g)) {
+    if (/robots:\s*"[^"]*noindex/i.test(match[2])) entries.add(match[1]);
+  }
+  return entries;
+}
+
 /**
  * An alias route renders the same component as a canonical one and exists only
  * to keep a legacy URL alive. Advertising both would offer search engines two
@@ -91,11 +102,13 @@ export function blogPaths(posts, getWordCount) {
 
 async function main() {
   const aliases = aliasPaths();
+  const noindex = noindexRouteEntries();
 
   const paths = new Set(["/"]);
   for (const p of routeMetaEntries()) {
     const clean = p !== "/" && p.endsWith("/") ? p.slice(0, -1) : p;
     if (EXCLUDE.has(clean)) continue;
+    if (noindex.has(clean)) continue;
     if (EXCLUDE_PREFIX.some((pre) => clean.startsWith(pre))) continue;
     if (aliases.has(clean)) continue;
     paths.add(clean);

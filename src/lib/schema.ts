@@ -21,6 +21,14 @@ import {
   PILOT_AFTER_12TH_PUBLISHED,
   PILOT_AFTER_12TH_PATH,
 } from "./pilotAfter12thContent";
+import {
+  AVIATION_GUIDES,
+  GUIDE_AUTHOR,
+  GUIDE_AUTHOR_URL,
+  GUIDE_PUBLISHED_ON,
+  getAviationGuide,
+  isAviationGuidePath,
+} from "./aviationGuides";
 
 const ORG_ID = `${SITE_ORIGIN}/#organization`;
 
@@ -97,6 +105,19 @@ interface JsonLdNode {
 }
 
 function breadcrumb(path: string): JsonLdNode {
+  if (isAviationGuidePath(path)) {
+    const url = canonicalUrl(path);
+    return {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: "Aviation information guides", item: `${SITE_ORIGIN}/sitemap` },
+        { "@type": "ListItem", position: 3, name: getAviationGuide(path)?.title || nameFor(path, "Aviation guide"), item: url },
+      ],
+    };
+  }
+
   const items: JsonLdNode[] = [
     { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
   ];
@@ -179,6 +200,25 @@ function webPageNode(path: string): JsonLdNode {
     isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
     inLanguage: "en-IN",
     ...(post ? { breadcrumb: { "@id": `${url}#breadcrumb` }, primaryImageOfPage: httpsImageUrl(post.featuredImage || post.coverImage) } : {}),
+  };
+}
+
+function aviationGuideArticleNode(path: string): JsonLdNode | null {
+  const guide = getAviationGuide(path);
+  if (!guide) return null;
+  const url = canonicalUrl(path);
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.title,
+    description: descFor(path, ""),
+    author: { "@type": "Organization", name: GUIDE_AUTHOR, url: GUIDE_AUTHOR_URL },
+    publisher: { "@id": ORG_ID },
+    datePublished: GUIDE_PUBLISHED_ON,
+    dateModified: GUIDE_PUBLISHED_ON,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    citation: guide.sources.map((source) => source.url),
+    inLanguage: "en-IN",
   };
 }
 
@@ -411,6 +451,7 @@ const COURSE_PATHS = new Set([
 ]);
 
 function pageNode(path: string): JsonLdNode {
+  if (isAviationGuidePath(path)) return webPageNode(path);
   if (COURSE_PATHS.has(path)) return courseNode(path);
   if (path.startsWith("/services/")) return serviceNode(path);
   return webPageNode(path);
@@ -429,6 +470,7 @@ function pageNode(path: string): JsonLdNode {
  * src/pages/dgca/computer-number.tsx.
  */
 export const PAGE_FAQS: Record<string, { q: string; a: string }[]> = {
+  ...Object.fromEntries(Object.entries(AVIATION_GUIDES).map(([path, guide]) => [path, guide.faqs])),
   [PILOT_AFTER_12TH_PATH]: PILOT_AFTER_12TH_FAQS,
   "/rtr": [
     { q: "What is the full form of RTR in aviation?", a: "RTR(A) commonly means Radio Telephone Operator (Restricted), Aeronautical. The 2025 rules define the Radio Telephone Operator (Restricted) Certificate and Licence and state that the Central Government may grant or extend it." },
@@ -570,6 +612,7 @@ function faqsFor(path: string): { q: string; a: string }[] | undefined {
 }
 
 function pageFaqNode(path: string): JsonLdNode | null {
+  if (isAviationGuidePath(path)) return null;
   if (path === "/courses/cpl") return null;
   const faqs = faqsFor(path);
   if (!faqs?.length) return null;
@@ -618,6 +661,7 @@ function glossaryNode(path: string): JsonLdNode | null {
 }
 
 export function buildGraph(path: string): JsonLdNode | null {
+  if (getRouteMeta(path).robots?.toLowerCase().includes("noindex")) return null;
   if (path === "/") return null;
 
   const post = blogPostFor(path);
@@ -636,6 +680,8 @@ export function buildGraph(path: string): JsonLdNode | null {
   }
 
   const nodes: JsonLdNode[] = [breadcrumb(path), pageNode(path)];
+  const guideArticle = aviationGuideArticleNode(path);
+  if (guideArticle) nodes.push(guideArticle);
   if (path === PILOT_AFTER_12TH_PATH) nodes.push(pilotAfter12thArticleNode(path));
   if (path === "/pilot-salary-in-india") nodes.push(pilotSalaryArticleNode(path));
   const pageFaq = pageFaqNode(path);

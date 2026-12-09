@@ -22,6 +22,15 @@ const OMITTED = new Set([
   // Not for crawlers.
   "/admin/login",
   "/admin/blog",
+  "/services",
+  "/services/charter-services",
+  "/services/aircraft-management",
+  "/services/aircraft-sourcing-sale",
+  "/services/mro",
+  "/services/livery-painting",
+  "/services/camo",
+  "/services/components-spares",
+  "/courses/Indigo-pilot-interview",
 ]);
 
 /** Linked from llms.txt but not pages, so absent from the sitemap by design. */
