@@ -59,6 +59,29 @@ jobs:
           echo "Using $CHROME"
           echo "PRERENDER_EXECUTABLE_PATH=$CHROME" >> "$GITHUB_ENV"
 
+      - name: Configure production API origin
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import dotenv from "dotenv";
+          import {
+            PRODUCTION_BACKEND_HOSTNAME,
+            parseBlogApiOrigin,
+          } from "./scripts/blogApiOrigin.mjs";
+
+          const productionEnv = dotenv.parse(fs.readFileSync(".env.production", "utf8"));
+          const apiOrigin = parseBlogApiOrigin(productionEnv.VITE_API_URL);
+          if (!apiOrigin || new URL(apiOrigin).hostname !== PRODUCTION_BACKEND_HOSTNAME) {
+            throw new Error("Configured production API origin is invalid or not the approved backend.");
+          }
+          if (!process.env.GITHUB_ENV) {
+            throw new Error("GitHub Actions environment file is unavailable.");
+          }
+          console.log(`::add-mask::${apiOrigin}`);
+          fs.appendFileSync(process.env.GITHUB_ENV, `VITE_API_URL=${apiOrigin}\n`, { encoding: "utf8" });
+          console.log("Validated and configured VITE_API_URL for subsequent build steps.");
+          NODE
+
       - name: Build and prerender
         run: npm run build
 
