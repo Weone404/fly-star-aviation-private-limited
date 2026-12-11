@@ -45,6 +45,24 @@ export default function Glossary() {
           lastUpdated={LAST_UPDATED}
         />
 
+        <section className="container mx-auto max-w-3xl px-4 py-8" aria-labelledby="cpl-full-form">
+          <h2 id="cpl-full-form" className="mb-3 text-2xl font-bold text-foreground">
+            What is the full form of CPL?
+          </h2>
+          <p className="leading-relaxed text-muted-foreground">
+            CPL stands for Commercial Pilot Licence. It names a licence category,
+            not one training package. Compare the{" "}
+            <Link to="/courses/cpl" className="underline hover:text-primary">
+              CPL course information
+            </Link>{" "}
+            with the{" "}
+            <Link to="/courses/cpl/fees" className="underline hover:text-primary">
+              pilot-training fees guide
+            </Link>{" "}
+            to distinguish ground classes from other training costs.
+          </p>
+        </section>
+
         <article className="py-12">
           <div className="container mx-auto px-4 max-w-3xl">
             <dl className="space-y-8">

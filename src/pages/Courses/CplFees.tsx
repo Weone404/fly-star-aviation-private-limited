@@ -12,35 +12,28 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const LAST_UPDATED = "2026-11-18";
-const LAST_UPDATED_LABEL = "November 18, 2026";
+const LAST_UPDATED = "2026-12-11";
+const LAST_UPDATED_LABEL = "December 11, 2026";
 
 /** Single source of truth: the same array feeds the FAQPage JSON-LD. */
 const faqs = PAGE_FAQS["/courses/cpl/fees"];
-const DGCA_FAQ_URL = "https://pariksha.dgca.gov.in/PDFViewer.jsp?pdf=01BA8FB2105DBF5FA48E2F8D89E1E054";
 
-/**
- * Deliberately no figures.
- *
- * A published FTO fee is specific to that course and does not establish a
- * market range. This table identifies cost components and who sets them.
- */
 const COMPONENTS: string[][] = [
-  ["Ground classes", "The course provider", "Confirm current written fees", "Check subjects, schedule, inclusions and exclusions"],
-  ["DGCA examination charges", "DGCA", "The Pariksha FAQ lists charges per paper", "Confirm current fee and payment instructions on Pariksha"],
-  ["Computer Number application", "DGCA / Pariksha", "A charge was not verified in this review", "Check current official instructions; no amount is assumed here"],
-  ["Medical assessment", "Confirm with DGCA", "Required class and current fee were not verified here", "Check current requirements and authorised assessment process before paying"],
-  ["Aircraft training", "The selected FTO", "Request a current written quote", "Verify the provider's current DGCA approval, scope and inclusions"],
-  ["Instructor and briefing time", "The selected provider", "Confirm in the written quote", "Ask whether it is included or charged separately"],
-  ["Simulator time", "The selected provider", "Confirm in the written quote", "Ask what is included and whether any time counts toward applicable requirements"],
-  ["Aircraft type and training scope", "The selected FTO", "Confirm in the written quote", "Ask for charges by component; this page does not assume a particular aircraft or endorsement"],
-  ["Accommodation and living", "Confirm for your circumstances", "Not verified here", "Include only if relevant to the selected provider and location"],
-  ["Travel", "Confirm for your circumstances", "Not verified here", "Include only if relevant to the selected provider and location"],
-  ["Equipment and documents", "Confirm with the relevant provider or authority", "Not verified here", "Ask which items are required and which are included"],
-  ["Retests and repeat attempts", "Confirm with DGCA and the provider", "Rates were not verified here", "Ask which charges apply if a repeat attempt or sortie is needed"],
-  ["Delays or extensions", "Confirm with the provider", "Terms were not verified here", "Ask how schedule changes affect payment and accommodation terms"],
-  ["Licence issue", "DGCA", "A current charge was not verified in this review", "Check the current official fee schedule before budgeting"],
-  ["Type rating", "Confirm with the relevant provider or employer", "Applicability and charges vary; not verified here", "Ask whether any such costs are included in the written quote"],
+  ["Ground classes", "The school you study with", "Request a current schedule or quote", "Confirm subjects, format, schedule and inclusions"],
+  ["DGCA examination charges", "DGCA", "Check the current Pariksha schedule", "Confirm the applicable charge and payment instructions"],
+  ["Computer number application", "DGCA", "A charge was not verified in this review", "Confirm the current process and whether a charge applies"],
+  ["Medical assessment", "Check current DGCA requirements", "Required class and current fee were not verified here", "Confirm the applicable assessment route and current fee"],
+  ["Flying hours", "The FTO", "Check the FTO's current schedule or quote", "Confirm aircraft, rate basis, required training and what is included"],
+  ["Instructor and briefing time", "The FTO", "Check the FTO's current schedule or quote", "Ask whether briefing and instructor time are included or billed separately"],
+  ["Simulator time", "The FTO", "Check the FTO's current schedule or quote", "Confirm whether it is included and how it relates to the required training"],
+  ["Aircraft type used", "The FTO", "Check the FTO's current schedule or quote", "Confirm which aircraft and training stages are covered"],
+  ["Accommodation and living", "You or the provider", "Check the quote", "Confirm whether accommodation and meals are included"],
+  ["Travel", "You or the provider", "Check the quote", "Confirm any travel costs that apply to your route"],
+  ["Equipment and documents", "You or the provider", "Check the quote", "Ask which equipment and document costs are included"],
+  ["Retests and repeat attempts", "DGCA or the FTO", "Check the applicable fee schedule", "Ask how repeat examinations, sorties or training are charged"],
+  ["Delay", "You or the provider", "Ask how delays affect charges", "Confirm payment, accommodation and schedule terms if training takes longer"],
+  ["Licence issue", "DGCA", "Check current DGCA instructions", "Confirm the current process and applicable charge"],
+  ["Type rating", "The training organisation or employer", "Check the applicable terms", "A separate qualification; confirm whether it is relevant and who pays"],
 ];
 
 const QUESTIONS: string[] = [
@@ -58,6 +51,7 @@ export default function CplFeesPage() {
     <Layout>
       <Breadcrumb
         items={[
+          { label: "Courses", href: "/courses/cpl" },
           { label: "CPL Training", href: "/courses/cpl" },
           { label: "Fees" },
         ]}
@@ -81,31 +75,76 @@ export default function CplFeesPage() {
 
         <CitableAnswer
           heading="What does a CPL cost in India?"
-          answer="Pilot training fees in India vary by provider, aircraft and what is included. Some schools publish a course fee, while others provide a quotation; a published course fee is not necessarily the total cost. Compare flying, ground instruction, examinations, medicals, accommodation and any additional charges before committing."
+          answer="There is no single official total for pilot training fees in India. DGCA requirements and charges are separate from prices set by ground schools and flying training organisations. Obtain current, itemised written quotes for each training stage, then compare aircraft, inclusions, exclusions, payment terms and refunds. This page does not present an unverified market-wide amount."
           lastUpdated={LAST_UPDATED}
         />
 
         <CitableTable
           heading="Pilot course fees in India: what you pay for and who sets it"
-          intro="Use this checklist to compare written quotes. Ask each provider to identify included items, exclusions and charges quoted separately."
+          intro="Pilot training fees in India depend on provider, route and what a quotation includes. Use this checklist to compare written quotes and identify charges that need to be confirmed separately."
           columns={["Component", "Who sets it", "Publicly published?", "What to check"]}
           rows={COMPONENTS}
           note={
             <>
-              No market total is stated because the scope and terms vary. For an
-              example of an officially published school fee, see our{" "}
-              <a href="/dgca/fto-ranking#igrua" className="underline hover:text-primary">
+              No market-wide total appears here because the page has not collected a
+              comparable set of current provider quotes. Request separate itemised
+              prices from each provider. For applicable government charges, consult
+              the{" "}
+              <Link to="/dgca" className="underline hover:text-primary">
+                DGCA information pages
+              </Link>{" "}
+              and the official DGCA Pariksha portal. For a dated published-fee
+              example, see the{" "}
+              <Link to="/dgca/fto-ranking#igrua" className="underline hover:text-primary">
                 IGRUA comparison
-              </a>. The{" "}
-              <a href={DGCA_FAQ_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
-                DGCA Pariksha Flight Crew FAQ
-              </a>{" "}
-              lists exam charges per paper; confirm current fees, payment
-              instructions and refund conditions in official material.
+              </Link>
+              ; it is not a complete budget or a price for other schools.
             </>
           }
           lastUpdated={LAST_UPDATED}
         />
+
+        <section
+          aria-labelledby="estimate-your-costs"
+          className="container mx-auto max-w-3xl px-4 py-8"
+        >
+          <h2 id="estimate-your-costs" className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
+            Estimate costs from your own quotations
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Once you have current quotes, the{" "}
+            <Link to="/pilot-training/calculators" className="underline hover:text-primary">
+              pilot-training cost calculator
+            </Link>{" "}
+            can add the amounts you enter, while the EMI calculator uses your own
+            principal, rate and term assumptions. Neither tool estimates FTO
+            prices, lender eligibility or an approved loan offer.
+          </p>
+        </section>
+
+        <section
+          aria-labelledby="government-charges"
+          className="container mx-auto max-w-3xl px-4 py-10"
+        >
+          <h2 id="government-charges" className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
+            Government examination charges are separate from training fees
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            A DGCA examination charge is not a CPL ground-class fee or an FTO flying-training quote.
+            Check the current charge and instructions on the{" "}
+            <a
+              href="https://pariksha.dgca.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-primary"
+            >
+              official DGCA Pariksha portal
+            </a>{" "}
+            when planning or booking an examination. Ask the ground school and FTO for separate,
+            itemised written quotations so that government examination charges are not confused
+            with provider-set training costs.
+          </p>
+        </section>
 
         <article>
           <div className="container mx-auto px-4 max-w-3xl py-12 space-y-14">
@@ -114,10 +153,10 @@ export default function CplFeesPage() {
                 Why this page does not give you a total
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                A total depends on the provider, training scope, location, schedule
-                and written inclusions. This page does not publish an unverified
-                market range. Compare itemised quotes for the same scope and ask
-                each provider to identify exclusions and separate charges.
+                A total depends on the route, provider, aircraft, training progress and
+                what each quote includes. Without a current, comparable set of itemised
+                quotes, a single figure or range could give a misleading impression of
+                what an individual candidate will pay.
               </p>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 The more useful thing to carry into a conversation with a flying school is
@@ -136,8 +175,8 @@ export default function CplFeesPage() {
                 ))}
               </ol>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                The final question can surface charges outside a provider's quote;
-                compare the written responses before making a decision.
+                The last question is the one that most often changes a decision, and it is
+                the one least often asked.
               </p>
             </section>
 
@@ -146,14 +185,15 @@ export default function CplFeesPage() {
                 The order that protects your money
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                This page does not prescribe a sequence for medical assessments,
-                examinations or aircraft training. Confirm current eligibility and
-                licensing requirements with DGCA before making payments, and obtain
-                separate written terms for ground classes and aircraft training from
-                the relevant providers.
+                Confirm the applicable medical requirement and current DGCA process early
+                enough to inform your plan. Ground-class fees and aircraft-training
+                quotes are separate; check each provider's terms and avoid committing a
+                non-refundable payment until you understand the relevant requirements.
+                Confirm the order of examination and training steps against current DGCA
+                instructions.
               </p>
               <p className="mt-4 text-muted-foreground leading-relaxed">
-                Flying Star Aviator is a ground school and career-guidance organisation in
+                Flying Star Aviator is a ground school in
                 Dwarka, New Delhi. It does not operate aircraft, and it does not quote for
                 flying hours; those come from the FTO you choose.
               </p>
@@ -191,6 +231,16 @@ export default function CplFeesPage() {
                 <li>
                   <Link to="/dgca/computer-number" className="underline hover:text-primary">
                     Getting a DGCA computer number
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/hidden-costs-of-pilot-training-india" className="underline hover:text-primary">
+                    Hidden costs to check in a pilot-training quote
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/pilot-training/calculators" className="underline hover:text-primary">
+                    Estimate training costs and loan EMI from your own assumptions
                   </Link>
                 </li>
                 <li>

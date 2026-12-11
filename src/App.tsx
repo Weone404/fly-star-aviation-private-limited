@@ -47,6 +47,7 @@ const Glossary = lazy(() => import("./pages/glossary"));
 
 const PilotTraining = lazy(() => import("./pages/pilotTraining/PilotTraining"));
 const India = lazy(() => import("./pages/pilotTraining/india"));
+const PilotTrainingCalculators = lazy(() => import("./pages/PilotTrainingCalculators"));
 const USA = lazy(() => import("./pages/pilotTraining/usa"));
 const NewZealand = lazy(() => import("./pages/pilotTraining/new-zealand"));
 const SouthAfrica = lazy(() => import("./pages/pilotTraining/south-africa"));
@@ -171,6 +172,7 @@ function AppInner() {
 
         {/* PILOT TRAINING */}
         <Route path="/pilot-training" element={<PilotTraining />} />
+        <Route path="/pilot-training/calculators" element={<PilotTrainingCalculators />} />
         <Route path="/pilot-training/india" element={<India />} />
         <Route path="/pilot-training/usa" element={<USA />} />
         <Route path="/pilot-training/new-zealand" element={<NewZealand />} />

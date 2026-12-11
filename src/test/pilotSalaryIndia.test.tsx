@@ -19,10 +19,10 @@ describe("Pilot salary in India guide", () => {
 
     expect(screen.getByRole("heading", {
       level: 1,
-      name: "Pilot Salary in India 2026 – Monthly Earnings, Airline-Wise Pay and Career Growth",
+      name: "Pilot Salary in India 2026: How to Evaluate Current Pay",
     })).toBeInTheDocument();
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(container.querySelectorAll("table")).toHaveLength(3);
+    expect(container.querySelectorAll("table")).toHaveLength(1);
 
     const anchors = [...container.querySelectorAll('a[href^="#"]')];
     expect(anchors.length).toBeGreaterThan(0);
@@ -31,9 +31,10 @@ describe("Pilot salary in India guide", () => {
       expect(targetId && container.querySelector(`#${targetId}`)).not.toBeNull();
     }
 
-    expect(container.textContent).toContain("Pawan Hans");
-    expect(container.textContent).toContain("Female Pilot Salary in India");
-    expect(container.textContent).toContain("Pilot Training Cost and Return on Investment");
+    expect(container.textContent).toContain("Commercial pilot salary in India is not one standard figure.");
+    expect(container.textContent).toContain("this guide does not publish salary ranges");
+    expect(container.textContent).toContain("pilot-training cost and EMI calculators");
+    expect(container.textContent).not.toContain("Pawan Hans");
   });
 
   it("keeps all visible FAQ text aligned with one FAQPage and Article schema", () => {
@@ -56,9 +57,9 @@ describe("Pilot salary in India guide", () => {
 
     expect(nodes.filter((node) => node["@type"] === "FAQPage")).toHaveLength(1);
     expect(article).toMatchObject({
-      headline: "Pilot Salary in India 2026 – Monthly Earnings, Airline-Wise Pay and Career Growth",
+      headline: "Pilot Salary in India 2026: How to Evaluate Current Pay",
       datePublished: "2026-11-27",
-      dateModified: "2026-11-27",
+      dateModified: "2026-12-09",
     });
     expect(faq?.mainEntity).toEqual(
       PILOT_SALARY_FAQS.map((item) => ({
@@ -77,10 +78,10 @@ describe("Pilot salary in India guide", () => {
     expect(getRouteMeta(PATH).canonical).toBe(`https://www.flystar.co.in${PATH}`);
     expect(getRouteMeta("/pilot-salary-india").canonical).toBe(`https://www.flystar.co.in${PATH}`);
     expect(getRouteMeta(PATH).title).toBe(
-      "Pilot Salary in India 2026 – Monthly Pay, Airlines & Career Growth | Flying Star Aviator",
+      "Pilot Salary in India 2026: Pay Guide | Flystar",
     );
     expect(getRouteMeta(PATH).description).toBe(
-      "Explore pilot salary in India in 2026, including airline-wise pay, First Officer and Captain earnings, starting salary, career growth and pilot training costs.",
+      "Pilot salary in India: compare written pay terms and assess current sources without relying on unverified salary ranges.",
     );
   });
 
@@ -96,6 +97,6 @@ describe("Pilot salary in India guide", () => {
     if (!mobileContents) return;
     fireEvent.click(screen.getByText("Table of contents"));
     expect(mobileContents.open).toBe(true);
-    expect(within(mobileContents).getByRole("link", { name: /Introduction/ })).toHaveAttribute("href", "#introduction");
+    expect(within(mobileContents).getByRole("link", { name: /Why pilot pay varies/ })).toHaveAttribute("href", "#salary-variation");
   });
 });

@@ -227,7 +227,7 @@ function pilotSalaryArticleNode(path: string): JsonLdNode {
   return {
     "@type": "Article",
     "@id": `${url}#article`,
-    headline: "Pilot Salary in India 2026 – Monthly Earnings, Airline-Wise Pay and Career Growth",
+    headline: "Pilot Salary in India 2026: How to Evaluate Current Pay",
     description: descFor(path, ""),
     image: httpsImageUrl("/assets/hero-aircraft-1600w.jpg"),
     author: {
@@ -237,7 +237,7 @@ function pilotSalaryArticleNode(path: string): JsonLdNode {
     },
     publisher: { "@id": ORG_ID },
     datePublished: "2026-11-27",
-    dateModified: "2026-11-27",
+    dateModified: "2026-12-09",
     mainEntityOfPage: { "@id": `${url}#webpage` },
     inLanguage: "en-IN",
   };

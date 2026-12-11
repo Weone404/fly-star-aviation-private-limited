@@ -1,66 +1,66 @@
 export const PILOT_SALARY_FAQS: { q: string; a: string }[] = [
   {
     q: "1. What is the starting salary of a pilot in India?",
-    a: "During airline ground, simulator, and line training, fresh CPL holders typically earn a stipend of ₹15,000 to ₹50,000 per month (for example, Alliance Air’s July 2026 notice lists ₹25,000/month and Air India Express trainees receive ~₹50,000/month). Once released to the line as a Junior First Officer, starting salaries generally range from ₹1.5 lakh to ₹2.7 lakh per month.",
+    a: "There is no current, comparable starting-pay figure verified for all Indian employers. Check the employer's current recruitment notice and written offer, including whether any training-stage payment applies and when it changes.",
   },
   {
     q: "2. What is the monthly salary of a commercial pilot?",
-    a: "Across all ranks in India in 2026, commercial airline pilots earn between ₹1.5 lakh and ₹15 lakh+ per month. First Officers generally earn ₹1.5 lakh – ₹3.5 lakh, Senior First Officers earn ₹3.4 lakh – ₹5.5 lakh, and Captains earn ₹6 lakh – ₹15 lakh+ depending on fleet and flying hours.",
+    a: "Pay depends on the employer, role and contract. Compare fixed pay, variable components, allowances, deductions and the stated pay period in current written terms rather than relying on a single industry-wide estimate.",
   },
   {
     q: "3. How much does an IndiGo pilot earn?",
-    a: "Based on reported 2026 compensation structures assuming 70 flying hours per month, IndiGo Junior First Officers earn around ₹2.67 lakh/month CTC, First Officers (>1,000 hrs) earn ₹3.37 lakh/month, Senior First Officers earn ₹4.85 lakh/month, and Captains earn ₹8.15 lakh to ₹8.91 lakh/month (with Training Captains crossing ₹10 lakh).",
+    a: "This guide does not publish a verified current IndiGo salary figure. Check current IndiGo recruitment information and the written terms for the specific role; third-party estimates may be outdated or based on different assumptions.",
   },
   {
     q: "4. What is the salary of an Air India pilot?",
-    a: "Industry estimates for 2026 place Air India First Officer compensation between ₹2.3 lakh and ₹4.6 lakh per month and Senior First Officer pay between ₹4 lakh and ₹5.5 lakh per month. Captains earn roughly ₹7 lakh to ₹10 lakh per month on narrow-body fleets and up to ₹12 lakh – ₹15 lakh+ per month on long-haul wide-body aircraft.",
+    a: "This guide does not publish a verified current Air India salary figure. Check the employer's current vacancy information and written offer for the role, including any variable pay and deductions.",
   },
   {
     q: "5. What is the salary of a First Officer in India?",
-    a: "A line-released First Officer in India typically earns ₹2.3 lakh to ₹3.5 lakh per month (₹27.6 lakh to ₹42 lakh per year), rising to ₹3.4 lakh to ₹5.5 lakh per month upon upgrading to Senior First Officer with an ATPL.",
+    a: "There is no single verified rate for every First Officer role. The employer's current written terms determine the pay basis, allowances, conditions and deductions.",
   },
   {
     q: "6. What is the salary of a Captain in India?",
-    a: "Domestic narrow-body Captains (Airbus A320 / Boeing 737) typically earn ₹6 lakh to ₹10 lakh per month (₹72 lakh to ₹1.20 crore annually). Wide-body international Captains and DGCA-approved examiners (TRI/TRE) can earn ₹10 lakh to ₹15 lakh+ per month.",
+    a: "Captain compensation varies by employer, role and contract. Compare current written employer terms and do not treat an online range as a guaranteed or universal salary.",
   },
   {
     q: "7. Do female pilots earn the same salary as male pilots?",
-    a: "Yes. Indian airlines pay strictly according to rank, aircraft type, seniority, and flying hours, with identical pay scales for male and female pilots. Women represent roughly 15%–16.4% of India’s commercial pilot workforce.",
+    a: "This page does not have a verified dataset that supports a salary comparison by gender. For any specific role, compare the employer's published terms and applicable employment policies rather than relying on an unsupported generalisation.",
   },
   {
     q: "8. Can I become a pilot after 12th?",
-    a: "Yes. You do not need a college degree to earn a DGCA Commercial Pilot License. Passing Class 12 with Physics and Mathematics and meeting DGCA medical and age (18+) criteria makes you eligible to begin ground classes and flight training.",
+    a: "Eligibility depends on the licence category and current DGCA requirements. Check the applicable academic, medical, examination and experience rules in current official material before choosing a training route.",
   },
   {
     q: "9. Does a CPL guarantee a pilot job?",
-    a: "No. A Commercial Pilot License qualifies you to apply for commercial flying jobs, just as an engineering degree qualifies you to apply for engineering roles. Employment depends on passing airline selection tests, holding required ratings, and prevailing airline hiring demand.",
+    a: "No. A CPL is a licence, not an employment offer. Employers set their own recruitment, experience, rating and assessment requirements, and a training provider cannot guarantee an airline job.",
   },
   {
     q: "10. What is the salary after completing CPL?",
-    a: "Immediately after completing a CPL (200 hours), you do not earn a full First Officer salary until you complete Type Rating and airline induction. If hired as a trainee or flight instructor, initial earnings typically range from ₹15,000–₹50,000/month (airline trainee stipend) to ₹80,000–₹2.0 lakh/month (Assistant Flight Instructor).",
+    a: "A CPL does not set a salary or guarantee employment. Pay begins only under an employer's offer, and the applicable terms depend on the role and contract.",
   },
   {
     q: "11. How many years does it take to become an airline Captain?",
-    a: "In India, upgrading from a newly joined Junior First Officer to Captain typically takes 5 to 8 years, depending on how quickly you accumulate the mandatory 1,500+ total hours for an ATPL and when command vacancies open at your airline.",
+    a: "There is no universal timeline. Progression depends on licensing and experience requirements, employer assessments, operational needs and available command positions; verify current requirements with DGCA and the employer.",
   },
   {
     q: "12. Which Indian airline pays pilots the most?",
-    a: "No single airline pays the highest across every rank. Air India offers the highest top-end ceiling for senior wide-body international Captains (up to ₹15 lakh+/month), while IndiGo and Akasa Air offer competitive narrow-body packages depending on monthly flying hours.",
+    a: "This guide cannot identify a highest-paying airline from comparable, verified current data. Compare current written offers for the same role and include variable pay, benefits, deductions and conditions.",
   },
   {
     q: "13. What is the salary of a helicopter pilot?",
-    a: "Commercial helicopter pilots in India earn ₹1.5 lakh per month at entry-level endorsed grades (as published by Pawan Hans in November 2026), ₹2 lakh to ₹4 lakh per month in mid-career offshore/charter roles, and up to ₹8.5 lakh – ₹9 lakh per month for senior Mi-172 Captains and instructors.",
+    a: "This guide does not publish a verified current salary range for helicopter pilots. Check current operator vacancies and written terms for the specific aircraft, role and experience requirements.",
   },
   {
     q: "14. What is the salary of a flight instructor?",
-    a: "Assistant Flight Instructors (AFI) at DGCA-approved flying schools generally earn ₹80,000 to ₹2.0 lakh per month, Flight Instructors (FI) earn ₹2.0 lakh to ₹3.5 lakh per month, and Chief Flight Instructors (CFI) earn ₹4.0 lakh to ₹6.0 lakh+ per month.",
+    a: "Flight-instructor pay is set by the relevant employer and contract. Check current vacancies directly; this guide does not have a verified, comparable salary dataset for instructor roles.",
   },
   {
     q: "15. Is pilot salary in India higher than abroad?",
-    a: "For entry-level First Officers, Indian airlines generally pay more than entry-level flight instructor or regional roles in North America and Europe. For senior Captains, tax-free Middle Eastern carriers (UAE/Qatar) and major US airlines pay significantly higher net compensation than Indian airlines.",
+    a: "A useful comparison needs current offers for comparable roles and must account for currency, tax, benefits, living costs, licensing and work eligibility. This guide does not make an unsupported country-by-country salary comparison.",
   },
   {
     q: "16. What is the total investment required to become a commercial pilot?",
-    a: "In 2026, complete training in India—including DGCA ground classes, exams, medicals, 200 hours of CPL flying (₹55–61 lakh at major Indian FTOs), and an A320/B737 Type Rating (₹15–30 lakh)—typically requires ₹65 lakh to ₹90 lakh.",
+    a: "There is no verified universal total. Request current itemised written quotes from the ground school and Flying Training Organisation, and check what each includes, excludes and refunds. Ground classes, examinations, medicals, flying and living expenses may be separate.",
   },
 ];

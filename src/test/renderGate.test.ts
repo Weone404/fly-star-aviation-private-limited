@@ -96,7 +96,7 @@ describe("render gate", () => {
 
   it("prerenders the reference pages and keeps the feed generated", async () => {
     const rendered = new Set([...routeMetaPaths(), ...(await blogPaths())]);
-    for (const p of ["/faq", "/glossary", "/editorial-policy"]) {
+    for (const p of ["/faq", "/glossary", "/editorial-policy", "/pilot-training/calculators"]) {
       expect(rendered.has(p), `${p} must be in routeMeta or it 404s in production`).toBe(true);
     }
     const feed = readFileSync(resolve(ROOT, "public/feed.xml"), "utf8");

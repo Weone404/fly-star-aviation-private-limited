@@ -11,6 +11,7 @@ export interface RouteMeta {
   ogImage?: string;
   twitterImage?: string;
   ogType?: "website" | "article";
+  robots?: string;
 }
 
 const BASE_URL = "https://www.flystar.co.in";
@@ -142,6 +143,12 @@ const routeMeta: Record<string, RouteMeta> = {
     title: "Aviation Courses After 12th & Pilot Training | Flystar",
     description: "Explore CPL and PPL pathways, eligibility criteria, aviation theory subjects and country comparisons for pilot training after Class 12.",
     canonical: `${BASE_URL}/pilot-training`,
+  },
+  "/pilot-training/calculators": {
+    title: "Pilot Training Cost & EMI Calculators | Flystar",
+    description:
+      "Estimate a pilot-training budget and loan EMI using your own inputs. No provider fees, lender rates or DGCA charges are assumed.",
+    canonical: `${BASE_URL}/pilot-training/calculators`,
   },
   "/pilot-training/india": {
     title: "Pilot Training in India: DGCA Pathway",
@@ -340,9 +347,15 @@ const routeMeta: Record<string, RouteMeta> = {
     canonical: `${BASE_URL}/glossary`,
   },
   "/pilot-salary-in-india": {
-    title: "Pilot Salary in India 2026 – Monthly Pay, Airlines & Career Growth | Flying Star Aviator",
-    description: "Explore pilot salary in India in 2026, including airline-wise pay, First Officer and Captain earnings, starting salary, career growth and pilot training costs.",
+    title: "Pilot Salary in India 2026: Pay Guide | Flystar",
+    description:
+      "Pilot salary in India: compare written pay terms and assess current sources without relying on unverified salary ranges.",
     canonical: `${BASE_URL}/pilot-salary-in-india`,
+    ogTitle: "Pilot Salary in India 2026: Pay Guide | Flystar",
+    ogDescription:
+      "A guide to checking pilot salary offers in India, comparing contract terms and assessing current sources without unverified pay ranges.",
+    ogImage: "/assets/hero-aircraft-1600w.jpg",
+    ogType: "article",
   },
   "/cadet-pilot-programme": {
     title: "Cadet Pilot Programmes in India | Flying Star Aviator",

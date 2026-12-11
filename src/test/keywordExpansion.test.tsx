@@ -15,20 +15,23 @@ function renderPage(page: React.ReactElement) {
 }
 
 describe("keyword expansion", () => {
-  it("renders salary estimates with a clear evidence qualification", () => {
+  it("renders pilot salary guidance without unverified pay ranges", () => {
     renderPage(<PilotSalaryIndiaPage />);
 
     expect(screen.getByRole("heading", {
       level: 1,
-      name: /pilot salary in india 2026.*monthly earnings/i,
+      name: /pilot salary in india 2026.*evaluate current pay/i,
     })).toBeInTheDocument();
-    expect(screen.getByText(/do not publish official, binding salary tables/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/reported \/ estimated/i)).toHaveLength(3);
+    expect(screen.getByText(/does not publish salary ranges/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /pilot-training cost and emi calculators/i }))
+      .toHaveAttribute("href", "/pilot-training/calculators");
   });
 
   it("links fee comparisons to IGRUA and distinguishes course fee from total", () => {
     const { unmount } = renderPage(<CplFeesPage />);
     expect(screen.getByRole("link", { name: /igrua comparison/i })).toHaveAttribute("href", "/dgca/fto-ranking#igrua");
+    expect(screen.getByRole("link", { name: /pilot-training cost calculator/i }))
+      .toHaveAttribute("href", "/pilot-training/calculators");
     unmount();
 
     renderPage(<DgcaFtoRankingPage />);
