@@ -10,6 +10,8 @@ import { Header } from "@/components/layout/Header";
 import PilotTrainingPage from "@/pages/pilotTraining/PilotTraining";
 import ServicesPage from "@/pages/Services";
 import AircraftShowcase from "@/pages/services/charter-services";
+import { KeywordLinkify } from "@/components/layout/KeywordLinkify";
+import { KEYWORD_LINKS, VERIFIED_LOCATION_ROUTES } from "@/lib/seoKeywords";
 
 class MockIntersectionObserver {
   observe = vi.fn();
@@ -95,6 +97,28 @@ describe("internal navigation", () => {
 
     expect(container.querySelectorAll("footer h2")).toHaveLength(4);
     expect(container.querySelector("footer h4")).toBeNull();
+  });
+
+  it("only exposes verified location destinations to keyword linking", () => {
+    const locationLinks = KEYWORD_LINKS.filter(({ href }) => href.startsWith("/locations/"));
+
+    expect(locationLinks.every(({ href }) => VERIFIED_LOCATION_ROUTES.has(href))).toBe(true);
+    expect(locationLinks.map(({ href }) => href)).not.toContain("/locations/chennai");
+    expect(locationLinks.map(({ href }) => href)).not.toContain("/locations/kolkata");
+
+    render(
+      <MemoryRouter initialEntries={["/about"]}>
+        <KeywordLinkify>
+          <p>Pilot training in Mumbai and Pilot Training in Chennai.</p>
+        </KeywordLinkify>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("link", { name: "Pilot training in Mumbai" })).toHaveAttribute(
+      "href",
+      "/locations/mumbai",
+    );
+    expect(screen.queryByRole("link", { name: "Pilot Training in Chennai" })).not.toBeInTheDocument();
   });
 
   it("does not render a map marker for the unavailable Canada guide", () => {

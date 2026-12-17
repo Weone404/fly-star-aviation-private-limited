@@ -2,7 +2,7 @@
  * CitableAnswer — a front-loaded, self-contained answer block designed for
  * AI-search citability (AI Overviews, ChatGPT, Perplexity) and featured
  * snippets. Renders a question-style H2, a 130–170 word extractable answer,
- * optional Q&A pairs, and a visible "Last updated" date (a freshness signal).
+ * optional Q&A pairs, and an optional "Last updated" date when review evidence exists.
  *
  * It is plain, server-renderable markup (no client-only APIs) so it appears in
  * the prerendered HTML that crawlers read.
@@ -25,7 +25,7 @@ interface CitableAnswerProps {
   /** Authoritative sources shown as citations (boosts AI-answer visibility). */
   sources?: Source[];
   /** ISO date, e.g. "2026-07-30" */
-  lastUpdated: string;
+  lastUpdated?: string;
 }
 
 const MONTHS = [
@@ -75,10 +75,12 @@ export function CitableAnswer({ heading, answer, faqs, sources, lastUpdated }: C
           </p>
         )}
 
-        <p className="mt-4 text-sm text-muted-foreground">
-          Last updated:{" "}
-          <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>
-        </p>
+        {lastUpdated && (
+          <p className="mt-4 text-sm text-muted-foreground">
+            Last updated:{" "}
+            <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>
+          </p>
+        )}
       </div>
     </section>
   );

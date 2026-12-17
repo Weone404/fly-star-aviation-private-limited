@@ -1,5 +1,6 @@
 import { getBlogPost } from "./blogData.js";
 import { httpsImageUrl, resolvePath } from "./routes";
+import { getGeoLocationMetadata } from "./geo/geoMetadata";
 
 export interface RouteMeta {
   title: string;
@@ -225,32 +226,32 @@ const routeMeta: Record<string, RouteMeta> = {
   },
   "/locations/india": {
     title: "Pilot Training in India: The Two Phases Explained",
-    description: "A DGCA licence in India has two phases: ground training and theory papers, then flying hours at a DGCA-approved FTO. What each one involves.",
+    description: "CPL and ATPL ground classes at FlyStar's Dwarka centre, online classes outside Delhi, and guidance for exploring flying-school opportunities.",
     canonical: `${BASE_URL}/locations/india`,
   },
   "/locations/delhi": {
     title: "Pilot Training in Delhi | Flying Star Aviator",
-    description: "Our own centre is at C705, Sector 7, Palam Extension, Dwarka, New Delhi 110077 — DGCA CPL and ATPL ground classes since 2008. Visit before you enrol.",
+    description: "CPL and ATPL classroom training at FlyStar's Dwarka centre, plus online classes, counselling, school guidance and simulator training.",
     canonical: `${BASE_URL}/locations/delhi`,
   },
   "/locations/mumbai": {
-    title: "Pilot Training for Mumbai Candidates | Flying Star Aviator",
-    description: "We have no centre in Mumbai. DGCA ground classes run from Dwarka, Delhi; partner schools handle flying. What that means for a Mumbai candidate.",
+    title: "Pilot Training for Mumbai Candidates | Flying Star",
+    description: "Mumbai students can enrol with FlyStar for ground classes, online classes, counselling, school guidance and simulator training. No Mumbai centre.",
     canonical: `${BASE_URL}/locations/mumbai`,
   },
   "/locations/bangalore": {
     title: "Pilot Training in Bangalore | Flying Star Aviator",
-    description: "We have no centre in Bangalore. Ground training runs from Delhi, partner schools cover flying hours — DGCA licensing rules are national either way.",
+    description: "No Bangalore centre. CPL and ATPL ground classes are held in Dwarka; online classes are available outside Delhi. Confirm current schedules with FlyStar.",
     canonical: `${BASE_URL}/locations/bangalore`,
   },
   "/locations/hyderabad": {
-    title: "Pilot Training in Hyderabad | Flying Star Aviator",
-    description: "Flying Star Aviator has no Hyderabad centre. Ground classes run from Dwarka; partner schools provide flight training. Verify current DGCA requirements.",
+    title: "Pilot Training for Hyderabad Candidates | FlyStar",
+    description: "Hyderabad students can enrol with FlyStar for ground classes, online classes, counselling, school guidance and simulator training. No local centre.",
     canonical: `${BASE_URL}/locations/hyderabad`,
   },
   "/locations/usa": {
-    title: "Flight Training in the USA for Indian Candidates",
-    description: "An FAA licence does not permit commercial flying in India. What DGCA conversion requires for flight hours logged in the USA, and when to clear the papers.",
+    title: "DGCA Licence Conversion for Indian Pilots Trained in the USA",
+    description: "FlyStar's ground classes are based in Dwarka. Online classes are available outside Delhi; verify current foreign-licence conversion requirements with DGCA.",
     canonical: `${BASE_URL}/locations/usa`,
   },
   "/sitemap": {
@@ -435,6 +436,16 @@ const normalizedRouteMeta: Record<string, RouteMeta> = Object.fromEntries(
 export function getRouteMeta(pathname: string): RouteMeta {
   const normalized = normalizePath(pathname);
   const resolvedPath = resolvePath(normalized);
+
+  const geoMeta = getGeoLocationMetadata(resolvedPath);
+  if (geoMeta) {
+    return {
+      ...geoMeta,
+      ogUrl: geoMeta.canonical,
+      ogTitle: geoMeta.title,
+      ogDescription: geoMeta.description,
+    };
+  }
 
   const blogMeta = getBlogMeta(resolvedPath);
   if (blogMeta) {

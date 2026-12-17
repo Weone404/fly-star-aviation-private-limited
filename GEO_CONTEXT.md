@@ -24,12 +24,17 @@ guessed. Items marked [CONFIRM] need the owner's answer._
    data. Justdial still uses "Flying Star Aviation Pvt Ltd"; preserve that
    third-party URL/handle but do not use it as the site's legal organization
    name. MCA/GST evidence can still be used later to reconcile the directory.
-2. **DGCA-approved FTO, or ground-training institute?**
-   The owner confirmed the current site positioning is **ground-training
-   institute only**. Until an official DGCA approved-FTO listing is supplied,
-   the writer must not claim FTO status, aircraft flight training, a fleet or
-   ownership of flying operations. Aircraft flying is described as taking place
-   through appropriately approved FTOs.
+2. **Flying-school network and aircraft-training wording (owner, 2026-12-17).**
+   The owner confirmed active flying-school partnerships, simulator training,
+   online classes outside Delhi, and career counselling/school-selection
+   guidance. Partner names, approval listings, aircraft ownership, facilities,
+   and flight-training locations have not been documented. Do not claim that
+   FlyStar is a DGCA-approved FTO, owns or operates aircraft, or independently
+   conducts aircraft flight training. Approved scoped wording:
+   "FlyStar Aviation provides pilot career counselling and flying-school
+   selection guidance, helping aspiring pilots explore aircraft flight-training
+   opportunities through its flying-school network." Do not call partner
+   schools DGCA-approved unless each official DGCA listing is verified.
 3. **Named expert for author bylines** — name + verifiable credentials
    (e.g. "CPL holder, X hours, Y years instructing"). Required by CLAUDE.md
    rule 5 before any guide is published.

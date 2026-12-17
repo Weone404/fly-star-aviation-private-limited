@@ -29,6 +29,8 @@ import {
   getAviationGuide,
   isAviationGuidePath,
 } from "./aviationGuides";
+import { resolveGeoLocationPath } from "./geo/geoRoutes";
+import { buildGeoLocationGraph } from "./geo/geoSchema";
 
 const ORG_ID = `${SITE_ORIGIN}/#organization`;
 
@@ -663,6 +665,11 @@ function glossaryNode(path: string): JsonLdNode | null {
 export function buildGraph(path: string): JsonLdNode | null {
   if (getRouteMeta(path).robots?.toLowerCase().includes("noindex")) return null;
   if (path === "/") return null;
+
+  const geoLocation = resolveGeoLocationPath(path);
+  if (geoLocation) {
+    return buildGeoLocationGraph(geoLocation);
+  }
 
   const post = blogPostFor(path);
   if (post) {
