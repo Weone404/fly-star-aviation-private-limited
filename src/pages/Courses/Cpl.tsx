@@ -314,7 +314,7 @@ export default function CPLCoursePage() {
 
             <CitableAnswer
                 heading="What Is a Commercial Pilot Licence (CPL)?"
-                answer="A Commercial Pilot Licence (CPL) is a professional pilot licence issued by the Directorate General of Civil Aviation (DGCA) to candidates who meet the current licensing requirements.                 The pathway includes regulatory, medical, examination and practical flight-training stages. Ground classes prepare candidates academically; they do not provide aircraft flying hours or issue a licence. Check current requirements with DGCA and verify any selected FTO's approval and scope."
+                answer="A Commercial Pilot Licence (CPL) is a professional pilot licence issued by the Directorate General of Civil Aviation (DGCA) to candidates who meet the current licensing requirements. The pathway includes regulatory, medical, examination and practical flight-training stages. CPL ground classes cover academic preparation for CPL theory examinations. DGCA ground classes is the broader preparation term for CPL and ATPL theory guidance. Pilot career counselling helps candidates plan and compare choices, while flying-school selection guidance helps candidates ask about aircraft flight-training opportunities through the flying-school network. Neither counselling nor ground classes replace an appropriately approved Flying Training Organisation or provide aircraft flight training; verify the provider's current DGCA approval and scope."
                 sources={[
                     { label: "DGCA — Pilot licensing and approvals", url: "https://www.dgca.gov.in/" },
                     { label: "DGCA examination portal", url: "https://pariksha.dgca.gov.in/" },

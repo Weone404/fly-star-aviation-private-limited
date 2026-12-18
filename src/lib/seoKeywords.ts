@@ -133,7 +133,27 @@ export const GLOBAL_KEYWORDS = [
   "Airline Career",
   "Aviation Career Guidance",
   "DGCA Ground Class in dwarka",
-  "DGCA Ground Class in delhi"
+  "DGCA Ground Class in delhi",
+  "DGCA ground classes in India",
+  "CPL ground classes in India",
+  "Pilot training after 12th in India",
+  "DGCA ground classes in Delhi",
+  "CPL ground classes in Delhi",
+  "Pilot training in Dwarka",
+  "DGCA ground classes Mumbai",
+  "CPL ground classes Mumbai",
+  "online DGCA ground classes Mumbai",
+  "pilot career counselling Mumbai",
+  "DGCA ground classes Bangalore",
+  "CPL ground classes Bangalore",
+  "online DGCA ground classes Bangalore",
+  "pilot career counselling Bangalore",
+  "DGCA ground classes Hyderabad",
+  "CPL ground classes Hyderabad",
+  "online DGCA ground classes Hyderabad",
+  "pilot career counselling Hyderabad",
+  "DGCA ground classes online for international students",
+  "pilot career counselling for Indian students in USA"
 ];
 
 export const SEO_LINK_MAP: Record<string, string> = {
@@ -275,7 +295,27 @@ export const SEO_LINK_MAP: Record<string, string> = {
   "Airline Career": "/courses/airline-preparation",
   "Aviation Career Guidance": "/courses/airline-preparation",
   "DGCA Ground Class in dwarka": "/dgca/ground-classes",
-  "DGCA Ground Class in delhi": "/dgca/ground-classes"
+  "DGCA Ground Class in delhi": "/dgca/ground-classes",
+  "DGCA ground classes in India": "/locations/india",
+  "CPL ground classes in India": "/locations/india",
+  "Pilot training after 12th in India": "/locations/india",
+  "DGCA ground classes in Delhi": "/locations/delhi",
+  "CPL ground classes in Delhi": "/locations/delhi",
+  "Pilot training in Dwarka": "/locations/delhi",
+  "DGCA ground classes Mumbai": "/locations/mumbai",
+  "CPL ground classes Mumbai": "/locations/mumbai",
+  "online DGCA ground classes Mumbai": "/locations/mumbai",
+  "pilot career counselling Mumbai": "/locations/mumbai",
+  "DGCA ground classes Bangalore": "/locations/bangalore",
+  "CPL ground classes Bangalore": "/locations/bangalore",
+  "online DGCA ground classes Bangalore": "/locations/bangalore",
+  "pilot career counselling Bangalore": "/locations/bangalore",
+  "DGCA ground classes Hyderabad": "/locations/hyderabad",
+  "CPL ground classes Hyderabad": "/locations/hyderabad",
+  "online DGCA ground classes Hyderabad": "/locations/hyderabad",
+  "pilot career counselling Hyderabad": "/locations/hyderabad",
+  "DGCA ground classes online for international students": "/locations/usa",
+  "pilot career counselling for Indian students in USA": "/locations/usa"
 };
 
 export const VERIFIED_LOCATION_ROUTES = new Set([

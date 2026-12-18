@@ -83,7 +83,7 @@ const trainingSteps = [
         step: 4,
         title: "Accumulate Flight Hours",
         description:
-            "Build 1,500 total hours with at least 500 hours as Pilot-in-Command through commercial line flying.",
+            "Check the current flight-experience requirements and component hours with DGCA and the provider whose approved syllabus applies.",
     },
     {
         step: 5,
@@ -103,20 +103,20 @@ const courseOverview = [
     { label: "Course Name", value: "Airline Transport Pilot License (ATPL)" },
     { label: "Course Type", value: "Advanced Professional Pilot Certification" },
     { label: "Training Mode", value: "Ground Theory + Instrument + Multi-Engine Flying" },
-    { label: "Prerequisite", value: "Valid CPL with Multi-Engine Rating" },
-    { label: "Minimum Age", value: "21 Years" },
-    { label: "Total Hours", value: "1,500 hrs (500 as PIC)" },
-    { label: "Duration", value: "~70 Weeks (Integrated)" },
+    { label: "Prerequisite", value: "Verify current licence and rating prerequisites with DGCA" },
+    { label: "Minimum Age", value: "Check current DGCA requirements" },
+    { label: "Flight Experience", value: "Check current DGCA requirements" },
+    { label: "Duration", value: "Varies by provider and candidate" },
     { label: "Career Outcome", value: "Airline Captain / Pilot-in-Command" },
 ];
 
 const theorySubjects = [
-    { name: "Aviation Meteorology", pass: "70%", papers: 1 },
-    { name: "Air Regulation & Navigation", pass: "70%", papers: 1 },
-    { name: "Basic Flight Instruments", pass: "70%", papers: 1 },
-    { name: "Radio Aids & VOR Navigation", pass: "70%", papers: 1 },
-    { name: "Flight Physiology & Aeromedical", pass: "70%", papers: 1 },
-    { name: "Oral Communications", pass: "Pass/Fail", papers: 1 },
+    { name: "Aviation Meteorology", pass: "Verify current DGCA requirements", papers: "Verify current paper structure" },
+    { name: "Air Regulation & Navigation", pass: "Verify current DGCA requirements", papers: "Verify current paper structure" },
+    { name: "Basic Flight Instruments", pass: "Verify current DGCA requirements", papers: "Verify current paper structure" },
+    { name: "Radio Aids & VOR Navigation", pass: "Verify current DGCA requirements", papers: "Verify current paper structure" },
+    { name: "Flight Physiology & Aeromedical", pass: "Verify current DGCA requirements", papers: "Verify current paper structure" },
+    { name: "Oral Communications", pass: "Verify current DGCA requirements", papers: "Verify current paper structure" },
 ];
 
 const practicalTopics = [
@@ -131,11 +131,11 @@ const practicalTopics = [
 ];
 
 const feesBreakdown = [
-    { component: "Registration", amount: "₹ 15,000" },
-    { component: "225 Hrs Flight Training (CPL + AFI)", amount: "₹ 47,50,000" },
-    { component: "500 Hrs Ground Classes", amount: "₹ 1,80,000" },
-    { component: "Accommodation & Transportation", amount: "₹ 10,500 – ₹ 15,000" },
-    { component: "Scholarship Available (up to)", amount: "₹ 3,50,000" },
+    { component: "Ground-class fee", amount: "Request a written quotation" },
+    { component: "Aircraft and flight-training fees", amount: "Request a separate FTO quotation" },
+    { component: "Simulator and instructor charges", amount: "Confirm inclusions and extra charges" },
+    { component: "Accommodation and transport", amount: "Confirm only if applicable" },
+    { component: "Examination and licence charges", amount: "Verify current official charges" },
 ];
 
 const feesIncludes = [
@@ -157,9 +157,9 @@ const careerOptions = [
 ];
 
 const salaryGrowth = [
-    { stage: "Fresh ATPL Holder", level: "Competitive entry salary as First Officer with fast upgrade track", icon: DollarSign },
-    { stage: "Mid-Level Captain", level: "Higher monthly earnings + allowances, PF, gratuity & medical", icon: TrendingUp },
-    { stage: "Senior Captain", level: "Premium international pay + complimentary air passes for family", icon: Award },
+    { stage: "Entry Roles", level: "Compensation depends on the employer, fleet, role and current contract", icon: DollarSign },
+    { stage: "Experienced Roles", level: "Compensation depends on experience, aircraft type and employer terms", icon: TrendingUp },
+    { stage: "International Roles", level: "Terms vary by employer and licensing or work-authorisation requirements", icon: Award },
 ];
 
 const keyAdvantages = [
@@ -172,12 +172,12 @@ const keyAdvantages = [
 ];
 
 const eligibilityCriteria = [
-    "Minimum Age: 21 years",
-    "Valid Indian CPL with Multi Engine Rating (or 500 hrs for Defence Candidates with 200 hrs as PIC)",
-    "Minimum 1,500 hrs Total Flying Hrs, of which minimum 500 hrs as PIC",
-    "Class-1 Medical Assessment by DGCA doctors",
-    "Pass DGCA Theory Exams for Navigation, Meteorology, Regulations, Radio Aids & Oral Comms",
-    "Valid DGCA CPL & Valid Class-1 Medical Assessment compulsory before applying",
+    "Check the current minimum age and licence prerequisites with DGCA",
+    "Verify the current CPL, rating and medical requirements",
+    "Check current total and component flight-experience requirements",
+    "Confirm the current Class 1 medical process with DGCA",
+    "Verify the current ATPL subject and examination structure",
+    "Do not assume one provider's course scope is the DGCA licensing requirement",
 ];
 
 const skillsRequired = [
@@ -190,11 +190,11 @@ const skillsRequired = [
 ];
 
 const admissionSteps = [
-    "Hold a valid Commercial Pilot Licence (CPL) with multi-engine endorsement",
-    "Accumulate minimum 1,500 total flight hours (500 as PIC)",
-    "Pass Class-1 Medical Assessment from a DGCA-empanelled doctor",
-    "Clear all DGCA ATPL theory examinations (Frozen ATPL)",
-    "Complete the ATPL practical skill test with a DGCA examiner",
+    "Verify current licence and rating prerequisites",
+    "Confirm current medical and flight-experience requirements",
+    "Check the current DGCA ATPL subject and examination structure",
+    "Complete qualifying aircraft training through an appropriately verified provider",
+    "Confirm the current skill-test and licence-application process",
 ];
 
 const faqs = [
@@ -206,27 +206,27 @@ const faqs = [
     {
         question: "What are the minimum hours required for ATPL in India?",
         answer:
-            "Applicants must have a minimum of 1,500 total flight hours, of which at least 500 hours must be logged as Pilot-in-Command. Defence personnel qualify with 500 hours total, of which 200 hours must be as PIC.",
+            "Current flight-experience requirements and component hours must be checked against the latest DGCA Civil Aviation Requirements and notices before planning.",
     },
     {
         question: "What is a Frozen ATPL (FATPL)?",
         answer:
-            "A Frozen ATPL is awarded after passing all ATPL theory examinations but before completing the required flight hours. It becomes 'unfrozen' — a full ATPL — once the pilot accumulates 1,500 flight hours and passes the practical skill test.",
+            "\"Frozen ATPL\" is industry terminology for an ATPL theory stage and is not a substitute for confirming the current licence-issue requirements with DGCA.",
     },
     {
         question: "How long does the Integrated ATPL course take?",
         answer:
-            "The Integrated ATPL course typically lasts around 70 weeks, covering ground school and flight training. If combined with a university degree programme, it extends to approximately 3 years.",
+            "Course duration varies by provider, candidate progress and aircraft availability. Request a current written schedule and do not assume an integrated programme format.",
     },
     {
         question: "What is the cost of ATPL training in India?",
         answer:
-            "A typical structure includes registration (~₹15,000), 225 hours of flight training (~₹47.5 lakh), 500 hours of ground classes (~₹1.8 lakh), and accommodation costs. Scholarships of up to ₹3.5 lakh are available at select institutions.",
+            "Ground classes, aircraft flight training, medicals, examinations and accommodation are separate cost items. Request itemised written quotations from each provider and verify official charges through DGCA.",
     },
     {
         question: "What career opportunities are available after ATPL?",
         answer:
-            "ATPL holders can become airline captains, cargo pilots, charter pilots, corporate aviation pilots, or pursue international roles with carriers in the US, UK, Australia, and Gulf countries. Initial monthly salaries can reach ₹1,50,000 or more depending on the airline and experience.",
+            "Possible roles depend on licence privileges, ratings, experience, medical status and employer criteria. Selection and compensation are set by employers and are not guaranteed.",
     },
 ];
 
@@ -295,14 +295,16 @@ export default function ATPLCoursePage() {
 
             <CitableAnswer
                 heading="What is an ATPL and how is it different from a CPL in India?"
-                answer="An Airline Transport Pilot Licence (ATPL) is the highest grade of pilot licence issued by India's DGCA, and it is required to act as Pilot-in-Command (Captain) of a multi-crew commercial aircraft. Where a Commercial Pilot Licence (CPL) needs 200 hours of flight time, an ATPL requires a minimum of 1,500 hours of total flight time, including specified hours of cross-country, night and instrument flying. Candidates must be at least 21 years old, already hold a CPL with a multi-engine instrument rating, and pass the DGCA ATPL theory examinations. In practice most pilots first fly as First Officers on a CPL with frozen ATPL theory, accumulate the 1,500 hours on the job, and then convert to a full ATPL. Flying Star Aviator runs DGCA ATPL ground classes in Dwarka, Delhi to prepare pilots for the theory examinations."
+                answer="An Airline Transport Pilot Licence (ATPL) is an advanced licence grade governed by current DGCA requirements. Eligibility, licence privileges, experience and skill-test requirements must be checked against the latest official Civil Aviation Requirements and notices. Flying Star Aviator provides ATPL ground-class preparation in Dwarka, Delhi; aircraft flight training is separate and must be arranged through an appropriately approved provider. CPL ground classes, DGCA ground classes and ATPL ground classes cover academic theory preparation; they are not aircraft flight training."
                 faqs={[
-                    { q: "How many flying hours are required for an ATPL in India?", a: "A minimum of 1,500 hours of total flight time is required for a DGCA ATPL, versus 200 hours for a CPL." },
-                    { q: "What is the minimum age for an ATPL?", a: "You must be at least 21 years old and already hold a CPL with a multi-engine instrument rating to be issued a DGCA ATPL." },
+                    { q: "How many flying hours are required for an ATPL in India?", a: "Check the current DGCA requirements for total, component and Pilot-in-Command experience before planning. Do not rely on an older summary or provider policy." },
+                    { q: "What is the minimum age for an ATPL?", a: "Check the current DGCA licence requirements directly in the latest official regulations and notices." },
                 ]}
                 sources={[
-                                    ]}
-                lastUpdated="2026-07-30"
+                    { title: "DGCA — Civil Aviation Requirements", href: "https://www.dgca.gov.in/digigov-portal/" },
+                    { title: "DGCA Pariksha — Flight Crew FAQ", href: "https://pariksha.dgca.gov.in/Form/PLT_FAQs" }
+                ]}
+                lastUpdated="2026-12-18"
             />
 
             {/* ── Stats Strip ────────────────────────────────────────── */}
@@ -310,10 +312,10 @@ export default function ATPLCoursePage() {
                 <div className="container">
                     <div className="grid grid-cols-2 md:grid-cols-4">
                         {[
-                            { num: "21+", label: "Minimum Age" },
-                            { num: "1,500", label: "Total Flight Hours" },
-                            { num: "500", label: "PIC Hours Required" },
-                            { num: "~70 Wks", label: "Integrated Course" },
+                            { num: "Verify", label: "Current DGCA Rules" },
+                            { num: "Verify", label: "Licence Prerequisites" },
+                            { num: "Verify", label: "Flight Experience" },
+                            { num: "Separate", label: "Ground vs Flight Training" },
                         ].map((stat, index) => (
                             <motion.div
                                 key={stat.label}
@@ -361,8 +363,7 @@ export default function ATPLCoursePage() {
                                 The Airline Transport Pilot License (ATPL) is the highest form of license that a pilot of an aircraft can acquire, referred to as an ATP Certificate in the US. This license gives a pilot the authority to take command of an airplane.
                             </p>
                             <p className="text-muted-foreground mb-4">
-                                To acquire an Airline Transport Pilot License, a pilot must take a series of theory lessons that equate to a ground school, after which he or she is issued an{" "}
-                                <strong className="text-foreground">Airline Transport Pilot License Theory License or a Frozen Airline Transport Pilot License (FATPL)</strong>. This license is unfrozen to a full Airline Transport Pilot License after a pilot accumulates 1,500 flying hours and passes a skill test.
+                                ATPL preparation combines academic theory study with separate aircraft and licensing stages. Industry descriptions use terms such as "Frozen ATPL", but the controlling eligibility, experience and licence-issue requirements must be verified in the latest DGCA regulations and notices.
                             </p>
                             <p className="text-muted-foreground">
                                 ATPLs are <em>not</em> issued for single-engine aircraft; a valid DGCA CPL with a multi-engine endorsement, as well as a Class-1 medical assessment, is a prerequisite for acquiring this license.
@@ -689,7 +690,7 @@ export default function ATPLCoursePage() {
                                 </table>
                             </div>
                             <p className="text-xs text-muted-foreground mt-4">
-                                Fees are subject to change if training exceeds 18 months from commencement date or hours are exceeded.
+                                Fee arrangements vary by provider and scope. Request a written quotation and confirm all inclusions and exclusions.
                             </p>
                         </motion.div>
 
@@ -713,8 +714,8 @@ export default function ATPLCoursePage() {
 
                             <div className="p-6 rounded-2xl bg-primary/5 border border-primary/20 flex flex-col justify-center">
                                 <p className="text-muted-foreground mb-4 text-sm">
-                                    This investment leads to one of aviation's most financially rewarding careers — with starting salaries
-                                    up to <strong className="text-foreground">₹1,50,000/month</strong> and growing rapidly with experience.
+                                    Compensation is set by employers and depends on role, experience, aircraft type and current employment terms.
+                                    <strong className="text-foreground"> No salary is guaranteed by ATPL theory preparation.</strong>
                                 </p>
                                 <Button variant="gold" size="lg" asChild className="w-full">
                                     <Link to="/contact">
@@ -852,9 +853,8 @@ export default function ATPLCoursePage() {
                     >
                         <h2 className="text-3xl md:text-4xl font-bold mb-4">Salary After ATPL Training</h2>
                         <p className="text-muted-foreground max-w-2xl mx-auto">
-                            The ATPL pilot salary depends on experience, airline, and aircraft type. Starting salaries can reach
-                            ₹1,50,000/month, with strong financial growth and international career opportunities as seniority
-                            increases.
+                            Pay depends on the employer, fleet, role, experience and current contract. Verify employment and
+                            compensation terms directly with the employer; this page does not publish an unsupported salary estimate.
                         </p>
                     </motion.div>
 

@@ -20,6 +20,7 @@ import { getGeoLocationMetadata } from "@/lib/geo/geoMetadata";
 import { buildGeoLocationGraph } from "@/lib/geo/geoSchema";
 import { buildGraph } from "@/lib/schema";
 import { getRouteMeta } from "@/lib/routeMeta";
+import { SEO_LINK_MAP } from "@/lib/seoKeywords";
 
 const ROOT = resolve(__dirname, "../..");
 
@@ -127,6 +128,37 @@ describe("GEO architecture", () => {
     }
   });
 
+  it("keeps static location metadata fallbacks aligned with published records", () => {
+    const routeMeta = readFileSync(resolve(ROOT, "src/lib/routeMeta.ts"), "utf8");
+    for (const record of PUBLISHED_GEO_LOCATION_RECORDS) {
+      const path = `/locations/${record.slug}`;
+      const entry = routeMeta.split(`"${path}": {`)[1]?.split(/\n\s{2}\},/)[0];
+      expect(entry, `${path} must have static route metadata`).toBeDefined();
+      expect(entry).toContain(`title: "${record.seoTitle}"`);
+      expect(entry).toContain(`description: "${record.seoDescription}"`);
+      expect(entry).toContain(`canonical: \`\${BASE_URL}${path}\``);
+    }
+  });
+
+  it("emits visible FAQs as FAQPage schema for Bangalore and USA", () => {
+    for (const slug of ["bangalore", "usa"]) {
+      const record = resolveGeoLocationPath(`/locations/${slug}`);
+      expect(record?.faqs.length).toBeGreaterThan(0);
+      const graph = buildGraph(`/locations/${slug}`) as
+        | { "@graph": Array<Record<string, unknown>> }
+        | null;
+      expect(graph?.["@graph"].some((node) => node["@type"] === "FAQPage")).toBe(true);
+    }
+  });
+
+  it("does not publish unsupported fixed ATPL fees, salary or duration claims", () => {
+    const atpl = readFileSync(
+      resolve(ROOT, "src/pages/Courses/Atpl.tsx"),
+      "utf8",
+    );
+    expect(atpl).not.toMatch(/1,500|500 hrs|500 hours|21 years|21\+|70 Wks|70 weeks|₹1,50,000|₹ 15,000|47,50,000|1,80,000|3,50,000|18 months/i);
+  });
+
   it("confirms enrolment access without implying a local Mumbai or Hyderabad centre", () => {
     for (const slug of ["mumbai", "hyderabad"]) {
       const record = resolveGeoLocationPath(`/locations/${slug}`);
@@ -191,6 +223,15 @@ describe("GEO architecture", () => {
       }
       expect(buildGraph(`/locations/${slug}`)).toEqual(graph);
     }
+  });
+
+  it("maps location keyword clusters to existing canonical pages", () => {
+    expect(SEO_LINK_MAP["DGCA ground classes in Delhi"]).toBe("/locations/delhi");
+    expect(SEO_LINK_MAP["DGCA ground classes Mumbai"]).toBe("/locations/mumbai");
+    expect(SEO_LINK_MAP["DGCA ground classes Bangalore"]).toBe("/locations/bangalore");
+    expect(SEO_LINK_MAP["DGCA ground classes Hyderabad"]).toBe("/locations/hyderabad");
+    expect(SEO_LINK_MAP["DGCA ground classes online for international students"]).toBe("/locations/usa");
+    expect(SEO_LINK_MAP["DGCA ground classes in India"]).toBe("/locations/india");
   });
 
   it("keeps unapproved candidates out of routeMeta and the sitemap", () => {
